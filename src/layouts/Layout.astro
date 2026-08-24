@@ -1,0 +1,120 @@
+---
+import { SEO } from "astro-seo";
+import Footer from "@/components/footer.astro";
+import Navbar from "@/components/navbar/navbar.astro";
+import { SITE, SOCIALS } from "@/consts";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/bricolage-grotesque";
+import "../styles/global.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = "/opengraph.jpg",
+  noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const resolvedImageWithDomain = new URL(image, Astro.site).toString();
+
+// Homepage keeps the full brand title; inner pages become "<Page> | PandaSecurity".
+const makeTitle = title ? `${title} | ${SITE.name}` : SITE.title;
+
+// Structured data so search engines understand this is a security-audit business.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE.name,
+  description: SITE.description,
+  url: Astro.site?.toString(),
+  email: SITE.email,
+  areaServed: "Worldwide",
+  knowsAbout: [
+    "Smart contract security",
+    "Smart contract audit",
+    "DeFi security",
+    "Solidity",
+    "EVM",
+    "Blockchain security",
+    "Vulnerability research",
+  ],
+  sameAs: [SOCIALS.twitter, SOCIALS.telegram, SOCIALS.github].filter(
+    (link) => link && link !== "#"
+  ),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <SEO
+      title={makeTitle}
+      description={description}
+      canonical={canonicalURL}
+      noindex={noindex}
+      nofollow={noindex}
+      twitter={{
+        creator: SITE.twitterHandle,
+        site: SITE.twitterHandle,
+        card: "summary_large_image",
+      }}
+      openGraph={{
+        basic: {
+          url: canonicalURL,
+          type: "website",
+          title: makeTitle,
+          image: resolvedImageWithDomain,
+        },
+        optional: {
+          siteName: SITE.name,
+          description: description,
+          locale: "en_US",
+        },
+        image: {
+          alt: `${SITE.name} — Smart Contract Security Audits`,
+        },
+      }}
+      extend={{
+        meta: [
+          { name: "author", content: SITE.name },
+          {
+            name: "keywords",
+            content:
+              "smart contract audit, smart contract security, DeFi audit, blockchain security, Solidity audit, EVM security, security research, Web3 audit, PandaSecurity",
+          },
+          { name: "theme-color", content: "#000000" },
+        ],
+      }}
+    />
+
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(jsonLd)}
+    />
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+    <Footer />
+    <style is:global>
+      /* Improve Page speed */
+      /* https://css-tricks.com/almanac/properties/c/content-visibility/ */
+      img {
+        content-visibility: auto;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+---
+import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/container.astro";
+import Sectionhead from "@/components/sectionhead.astro";
+
+// Filter team entries with 'draft: false' & date before current date
+const publishedTeamMembers = await getCollection("team", ({ data }) => {
+  return !data.draft && data.publishDate < new Date();
+});
+---
+
+<Layout
+  title="About"
+  description="Meet PandaSecurity — smart contract security researchers and EVM developers. Ranked #24 on Code4rena, with production DeFi audit experience across Code4rena, Sherlock, Cantina, and Immunefi."
+>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">About</Fragment>
+      <Fragment slot="desc">We are a small passionate team.</Fragment>
+    </Sectionhead>
+
+    <div class="flex flex-col gap-3 mx-auto max-w-4xl mt-16">
+      <h2 class="font-bold text-3xl text-gray-800">
+        Empowering the protocol with PandaSecurity.
+      </h2>
+      <p class="text-lg leading-relaxed text-slate-500">
+      Smart contract security researcher and EVM developer specializing in DeFi protocol security, vulnerability research, and secure smart contract development.</br></br>
+
+      Ranked #24 on Code4rena over the past year, with extensive experience auditing production-grade DeFi protocols through competitive security reviews on platforms including Code4rena, Sherlock, Cantina, and Immunefi.</br></br>
+
+      Experienced in identifying high-impact vulnerabilities across complex DeFi systems, including economic exploits, access control issues, oracle manipulation, reentrancy vulnerabilities, accounting flaws, and protocol design weaknesses.</br></br>
+
+      Beyond security research, We have hands-on Web3 engineering experience, having built and shipped multiple decentralized applications, DeFi tools, and blockchain infrastructure projects through hackathons and independent development.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-10 mx-auto max-w-4xl mt-12">
+      {
+        publishedTeamMembers.map((teamMemberEntry) => (
+          <div class="group">
+            <div class="w-full aspect-square">
+              <Picture
+                src={teamMemberEntry.data.avatar.src}
+                alt={teamMemberEntry.data.avatar.alt}
+                sizes="(max-width: 800px) 100vw, 400px"
+                width={400}
+                height={400}
+                class="w-full rounded-sm transition group-hover:-translate-y-1 group-hover:shadow-xl bg-white object-cover object-center aspect-square"
+              />
+            </div>
+
+            <div class="mt-4 text-center">
+              <h2 class="text-lg text-gray-800">{teamMemberEntry.data.name}</h2>
+              <h3 class="text-sm text-slate-500">
+                {teamMemberEntry.data.title}
+              </h3>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</Layout>

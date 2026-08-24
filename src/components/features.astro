@@ -1,0 +1,68 @@
+---
+// @ts-ignore
+import { Icon } from "astro-icon/components";
+
+const features = [
+  {
+    title: "Smart Contract Audits",
+    description:
+      "Our researchers perform deep manual reviews of Solidity and EVM-based smart contracts, identifying vulnerabilities in logic, access control, and protocol design",
+    icon: "bx:bxs-briefcase",
+  },
+  {
+    title: "DeFi Security Analysis",
+    description:
+      "We analyze complex DeFi mechanisms including lending protocols, DEXs, vaults, staking systems, and token economics to uncover potential attack vectors.",
+    icon: "bx:bxs-window-alt",
+  },
+  {
+    title: "Economic Attack Research",
+    description:
+      "Beyond code review, we evaluate protocol incentives and economic models to identify risks such as oracle manipulation, price attacks, and accounting vulnerabilities.",
+    icon: "bx:bxs-data",
+  },
+  {
+    title: "Protocol Security Review",
+    description:
+      "We provide comprehensive security assessments for blockchain protocols, covering architecture, integrations, upgrade mechanisms, and critical trust assumptions.",
+    icon: "bx:bxs-bot",
+  },
+  {
+    title: "Vulnerability Research",
+    description:
+      "Our team conducts independent security research and vulnerability discovery, helping projects understand emerging threats in the Web3 ecosystem",
+    icon: "bx:bxs-file-find",
+  },
+  {
+    title: "Pre-Mainnet Security Review",
+    description:
+      "We help early-stage projects identify critical security issues before deployment, protecting user funds and building confidence with the community.",
+    icon: "bx:bxs-user",
+  },
+];
+---
+
+<div class="mt-16 md:mt-0">
+  <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
+    What We Can Do
+  </h2>
+  <p class="text-lg mt-4 text-slate-600">
+   We provide comprehensive security services to help Web3 protocols identify vulnerabilities, reduce risks, and build secure decentralized applications.
+  </p>
+</div>
+
+<div class="grid sm:grid-cols-2 md:grid-cols-3 mt-16 gap-16">
+  {
+    features.map((item) => (
+      <div class="flex gap-4 items-start">
+        <div class="mt-1 bg-black rounded-full  p-2 w-8 h-8 shrink-0">
+          <Icon class="text-white" name={item.icon} />
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg">{item.title}</h3>{" "}
+          <p class="text-slate-500 mt-2 leading-relaxed">{item.description}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>
