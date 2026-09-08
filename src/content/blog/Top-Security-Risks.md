@@ -11,7 +11,7 @@ image: {
     alt: "DeFi smart contract security risks and blockchain protection"
 }
 
-publishDate: "2026-09-08 08:00"
+publishDate: "2026-09-07 08:00"
 
 category: "DeFi Security"
 
