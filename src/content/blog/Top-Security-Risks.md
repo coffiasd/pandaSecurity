@@ -7,7 +7,7 @@ title: "Top Security Risks in DeFi Smart Contracts: What Every Web3 Project Shou
 snippet: "DeFi smart contracts manage billions of dollars in digital assets, making them a prime target for attackers. PandaSecurity explains the most common security risks in DeFi protocols and how professional smart contract audits help prevent exploits."
 
 image: {
-    src: "https://picsum.photos/seed/defisecurity/1200/630",
+    src: "https://fastly.picsum.photos/id/284/1200/630.jpg?hmac=OnmyPt9A8O9fzvu4UXn8m6HvJx1nRJcdWwZCmL4RM3o",
     alt: "DeFi smart contract security risks and blockchain protection"
 }
 

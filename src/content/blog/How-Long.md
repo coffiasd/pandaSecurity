@@ -3,7 +3,7 @@ draft: false
 title: "How Long Does a Smart Contract Audit Take?"
 snippet: "A practical guide to smart contract audit timelines in 2026. Learn the real factors that affect duration, typical ranges by project type, what happens during each phase, and how the Panda Security team helps projects plan realistic schedules without rushing security."
 image: {
-  src: "https://picsum.photos/seed/smart-contract-audit-timeline/1200/630",
+  src: "https://fastly.picsum.photos/id/454/1200/630.jpg?hmac=FvrdrKbBv5hBjnz2sRc1k6BYNgk10e835XRIBCd9SBs",
   alt: "Timeline graphic showing stages of a smart contract security audit process"
 }
 publishDate: "2026-09-13 00:03"

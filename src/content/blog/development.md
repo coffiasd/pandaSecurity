@@ -7,7 +7,7 @@ title: "Solidity Smart Contract Development Guide"
 snippet: "A practical guide to Solidity smart contract development, from architecture and business logic to testing, deployment, and security. Learn how to build Web3 contracts that are easier to maintain, audit, and trust."
 
 image: {
-src: "https://picsum.photos/seed/solidity-development-guide/1200/630",
+src: "https://fastly.picsum.photos/id/60/1200/630.jpg?hmac=FY0fOSsy7r6kEAH-CjSmRHr_RMj9taq6-Pojz3q1Jrw",
 alt: "Solidity smart contract development and Web3 security"
 }
 

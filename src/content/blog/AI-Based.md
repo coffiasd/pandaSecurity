@@ -3,7 +3,7 @@ draft: false
 title: "The Future of AI-Based Smart Contract Audits"
 snippet: "How AI is reshaping smart contract security audits in 2026 and beyond. Insights from the Panda Security team on current capabilities, real limitations, and why the winning model is human-AI collaboration rather than full automation."
 image: {
-  src: "https://picsum.photos/seed/ai-smart-contract-audit/1200/630",
+  src: "https://fastly.picsum.photos/id/884/1200/630.jpg?hmac=yBMYvIvDl3Bd7N3CtbQ444Z1KDdztaGndvsGHFBSroo",
   alt: "AI-powered smart contract audit visualization with code analysis and security checks"
 }
 publishDate: "2026-09-13 00:02"

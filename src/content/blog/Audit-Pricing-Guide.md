@@ -6,7 +6,7 @@ title: "Smart Contract Audit Pricing Guide for Web3 Startups"
 snippet: "How much does a smart contract audit cost? This complete pricing guide explains smart contract audit costs, factors that affect pricing, audit types, and how Web3 startups can choose the right security partner. PandaSecurity helps blockchain projects get reliable and cost-effective security audits."
 
 image: {
-    src: "https://picsum.photos/seed/smartcontractauditpricing/1200/630",
+    src: "https://fastly.picsum.photos/id/526/1200/630.jpg?hmac=sIu5AR1sNSaJaS-sa488QzKnaIwkMtUxNwuyDb2DfA8",
     alt: "PandaSecurity smart contract audit pricing guide for Web3 startups"
 }
 

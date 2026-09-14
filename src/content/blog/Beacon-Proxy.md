@@ -7,7 +7,7 @@ title: "What Is a Beacon Proxy? How Is It Different from Transparent and UUPS Pr
 snippet: "Beacon Proxy is an upgradeable smart contract pattern designed for applications that need multiple proxy contracts to share the same implementation. Unlike Transparent and UUPS proxies, where upgrades are generally managed on an individual proxy basis, Beacon Proxy allows many proxies to be upgraded simultaneously by changing a shared beacon. This article explains how Beacon Proxy works, how it compares with Transparent and UUPS proxies, the security risks developers should understand, and how Robinhood uses Beacon Proxy for its tokenized stock contracts on Robinhood Chain."
 
 image: {
-src: "https://picsum.photos/seed/beaconproxy/1200/630",
+src: "https://fastly.picsum.photos/id/886/1200/630.jpg?hmac=aX7Tb1h2nlXHMOa-9D9irjLrHBGqYcSSn2D6Si2ggiE",
 alt: "Beacon Proxy smart contract upgrade architecture"
 }
 

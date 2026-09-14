@@ -7,7 +7,7 @@ title: "Smart Contract Security Checklist for Web3 Developers"
 snippet: "A practical smart contract security checklist for Web3 developers covering access control, reentrancy, oracle manipulation, upgradeable contracts, token integrations, testing, and deployment security."
 
 image: {
-src: "https://picsum.photos/seed/smart-contract-security-checklist/1200/630",
+src: "https://fastly.picsum.photos/id/1054/1200/630.jpg?hmac=iyR4MMlDuOOQjlPYwmFinnwd0bzL9jZSt2w67SlWiHU",
 alt: "Smart contract security checklist for Web3 developers"
 }
 

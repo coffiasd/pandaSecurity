@@ -6,7 +6,7 @@ title: "Enso Finance DPI Strategy Vault Attack: Oracle Manipulation Caused 5.6 E
 snippet: "PandaSecurity analyzes the Enso Finance DPI Strategy Vault attack that resulted in approximately 5.6 ETH loss. The incident was caused by an oracle price calculation vulnerability involving Uniswap V3 TWAP configuration. Incorrect oracle parameters and missing price validation allowed attackers to manipulate asset valuation, leading to excessive share minting and fund loss. This security analysis explains the root cause, attack flow, and key DeFi oracle security practices."
 
 image: {
-    src: "https://picsum.photos/seed/ensooracleattack/1200/630",
+    src: "https://fastly.picsum.photos/id/343/1200/630.jpg?hmac=H52Lgmf0UrvY7u0q65qrimfMzQOhZHSo8le9jJmulpM",
     alt: "PandaSecurity analysis of a DeFi oracle manipulation attack affecting a vault"
 }
 

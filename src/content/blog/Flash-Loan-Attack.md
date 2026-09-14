@@ -6,7 +6,7 @@ title: "Flash Loan Attack Prevention for DeFi Protocols"
 snippet: "Flash loan attacks remain one of the biggest security threats in DeFi, causing millions of dollars in losses through price manipulation, oracle abuse, and protocol logic flaws. PandaSecurity provides expert DeFi security audits to identify flash loan vulnerabilities and help protocols build stronger protection."
 
 image: {
-    src: "https://picsum.photos/seed/flashloansecuritydefi/1200/630",
+    src: "https://fastly.picsum.photos/id/342/1200/630.jpg?hmac=re90m60pD89UMuUoXjxV66TlBTy8P86_E_Ny4SviTsQ",
     alt: "PandaSecurity DeFi security audit preventing flash loan attacks"
 }
 

@@ -6,7 +6,7 @@ title: "When Should You Audit Your Smart Contract? A Practical Security Guide fo
 snippet: "Smart contract audits are an essential step for Web3 projects before handling real user funds. PandaSecurity explains when teams should consider a smart contract audit, including before mainnet deployment, major upgrades, token launches, DeFi integrations, and after significant code changes. Learn how security reviews help identify vulnerabilities before attackers exploit them."
 
 image: {
-    src: "https://picsum.photos/seed/smartcontractauditguide/1200/630",
+    src: "https://fastly.picsum.photos/id/261/1200/630.jpg?hmac=E1HOLjQ4PnINhOv6RW7IsNcPPwcN00bPqMtyxP6i3mo",
     alt: "Smart contract security audit process for Web3 projects"
 }
 

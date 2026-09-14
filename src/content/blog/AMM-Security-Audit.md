@@ -7,7 +7,7 @@ title: "AMM Security Audit: Protect Your Liquidity Pools"
 snippet: "Learn how AMM security audits protect liquidity pools from oracle manipulation, flash loans, reentrancy, pricing errors, accounting bugs, and other DeFi exploits."
 
 image: {
-src: "https://picsum.photos/seed/amm-security-audit/1200/630",
+src: "https://fastly.picsum.photos/id/115/1200/630.jpg?hmac=tCyZQJlVox23ezY09tVxNzkJ0O3tc1TfkkUkgJ4S9IQ",
 alt: "AMM security audit and liquidity pool security"
 }
 

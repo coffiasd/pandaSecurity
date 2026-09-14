@@ -8,7 +8,7 @@ snippet: "Launching a Web3 project without proper security preparation can expos
 
 image: {
 
-    src: "https://picsum.photos/seed/web3launchsecurity/1200/630",
+    src: "https://fastly.picsum.photos/id/646/1200/630.jpg?hmac=BwPYUlFUuVPzTRPw5aRqQgqE72B51x8ELvQYJRlI9es",
 
     alt: "Web3 project security checklist before blockchain launch"
 

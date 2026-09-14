@@ -6,7 +6,7 @@ title: "Reduce Web3 Security Risks with Expert Contract Audits"
 snippet: "Smart contract vulnerabilities can put Web3 projects and user funds at serious risk. PandaSecurity provides expert smart contract audits to identify vulnerabilities, prevent exploits, and help blockchain protocols launch securely with confidence."
 
 image: {
-    src: "https://picsum.photos/seed/pandasecurityweb3audit/1200/630",
+    src: "https://fastly.picsum.photos/id/66/1200/630.jpg?hmac=7Gwwh21zXODT2RaZtAO3ZBX3SIQiJ2joljJKTjwdWRI",
     alt: "PandaSecurity smart contract audit service protecting Web3 applications"
 }
 

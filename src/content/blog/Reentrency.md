@@ -3,7 +3,7 @@ draft: false
 title: "Reentrancy Attack Explained with Real Examples"
 snippet: "A clear explanation of reentrancy attacks in smart contracts, with real-world cases like The DAO and Cream Finance. Practical insights from the Panda Security team on how these attacks work and how to prevent them in modern Web3 projects."
 image: {
-  src: "https://picsum.photos/seed/reentrancy-attack/1200/630",
+  src: "https://fastly.picsum.photos/id/350/1200/630.jpg?hmac=CHJDYOmxhI7mxmNwMQAjdEQLojdAch7_WgvBiVPAFFg",
   alt: "Illustration of a reentrancy attack showing recursive calls draining a smart contract"
 }
 publishDate: "2026-09-13 00:01"

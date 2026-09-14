@@ -7,7 +7,7 @@ title: "What Happens During a Smart Contract Audit?"
 snippet: "What actually happens during a smart contract audit? This guide explains the complete smart contract security audit process, from defining scope and understanding protocol architecture to manual code review, automated testing, vulnerability validation, remediation, re-auditing, and the final security report. A professional audit goes far beyond checking for common vulnerabilities such as reentrancy. Security researchers analyze protocol logic, access control, token accounting, oracle dependencies, upgrade mechanisms, external integrations, economic attack paths, and protocol invariants. Understanding the audit process helps Web3 teams prepare their codebase, communicate effectively with auditors, and identify security risks before deployment."
 
 image: {
-src: "https://picsum.photos/seed/smartcontractauditprocess/1200/630",
+src: "https://fastly.picsum.photos/id/283/1200/630.jpg?hmac=r0VkpnxdfHjXWIbmwEZQUA0d9mzSV66ftghU9fifLSA",
 alt: "Smart contract security audit process from code review to final report"
 }
 
