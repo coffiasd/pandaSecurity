@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 
@@ -50,6 +51,19 @@ const { Content } = await entry.render();
           }
         </div>
       </div>
+    </div>
+
+    <div class="mx-auto max-w-3xl mt-8">
+      <Picture
+        src={entry.data.image.src}
+        alt={entry.data.image.alt}
+        sizes="(max-width: 800px) 100vw, 800px"
+        width={800}
+        height={600}
+        loading="eager"
+        decoding="sync"
+        class="w-full rounded-md object-cover object-center bg-white"
+      />
     </div>
 
     <div class="mx-auto prose prose-lg mt-6 max-w-3xl">
