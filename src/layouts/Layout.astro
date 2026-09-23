@@ -13,6 +13,8 @@ export interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -20,6 +22,8 @@ const {
   description = SITE.description,
   image = "/opengraph.jpg",
   noindex = false,
+  ogType = "website",
+  structuredData,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
@@ -29,7 +33,7 @@ const resolvedImageWithDomain = new URL(image, Astro.site).toString();
 const makeTitle = title ? `${title} | ${SITE.name}` : SITE.title;
 
 // Structured data so search engines understand this is a security-audit business.
-const jsonLd = {
+const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: SITE.name,
@@ -50,6 +54,10 @@ const jsonLd = {
     (link) => link && link !== "#"
   ),
 };
+
+const jsonLd = structuredData
+  ? [organizationJsonLd, structuredData]
+  : organizationJsonLd;
 ---
 
 <!doctype html>
@@ -61,16 +69,6 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
 
     <Analytics />
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q64X5P8R0M"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-Q64X5P8R0M');
-    </script>
 
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -98,7 +96,7 @@ const jsonLd = {
       openGraph={{
         basic: {
           url: canonicalURL,
-          type: "website",
+          type: ogType,
           title: makeTitle,
           image: resolvedImageWithDomain,
         },

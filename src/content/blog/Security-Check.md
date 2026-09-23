@@ -40,7 +40,7 @@ This checklist covers the essential security steps every Web3 project should com
 
 ---
 
-# 1. Complete a Professional Smart Contract Audit
+## 1. Complete a Professional Smart Contract Audit
 
 A smart contract audit should be one of the final security steps before deploying to mainnet.
 
@@ -66,7 +66,7 @@ Automated tools can detect common coding mistakes, but many critical DeFi vulner
 
 ---
 
-# 2. Review Smart Contract Architecture
+## 2. Review Smart Contract Architecture
 
 Before deployment, teams should carefully evaluate the overall contract design.
 
@@ -92,7 +92,7 @@ require additional security reviews.
 
 ---
 
-# 3. Verify Access Control and Permissions
+## 3. Verify Access Control and Permissions
 
 Incorrect permissions are one of the most common causes of Web3 exploits.
 
@@ -118,7 +118,7 @@ A compromised admin account can sometimes be as dangerous as a smart contract vu
 
 ---
 
-# 4. Test Against Common Smart Contract Attacks
+## 4. Test Against Common Smart Contract Attacks
 
 Before launch, projects should test contracts against known attack patterns.
 
@@ -148,7 +148,7 @@ Security testing should simulate real attacker behavior rather than only checkin
 
 ---
 
-# 5. Perform Comprehensive Testing
+## 5. Perform Comprehensive Testing
 
 Security audits are stronger when combined with extensive testing.
 
@@ -179,7 +179,7 @@ Examples:
 
 ---
 
-# 6. Secure Oracle and External Dependencies
+## 6. Secure Oracle and External Dependencies
 
 Many Web3 protocols depend on external systems.
 
@@ -205,7 +205,7 @@ Oracle failures have caused some of the largest DeFi losses in history.
 
 ---
 
-# 7. Protect Upgrade Mechanisms
+## 7. Protect Upgrade Mechanisms
 
 Upgradeable contracts provide flexibility but require strong security controls.
 
@@ -225,7 +225,7 @@ Upgrade keys should ideally be controlled through:
 
 ---
 
-# 8. Secure Deployment Process
+## 8. Secure Deployment Process
 
 Security does not end after code review.
 
@@ -243,7 +243,7 @@ Many incidents happen because deployment configurations differ from audited code
 
 ---
 
-# 9. Prepare Monitoring and Incident Response
+## 9. Prepare Monitoring and Incident Response
 
 Even audited protocols need continuous monitoring.
 
@@ -271,7 +271,7 @@ Fast response can significantly reduce damage during an attack.
 
 ---
 
-# 10. Build Security Trust Before Launch
+## 10. Build Security Trust Before Launch
 
 Security is also important for ecosystem growth.
 
@@ -291,7 +291,7 @@ A strong security reputation helps Web3 projects:
 
 ---
 
-# PandaSecurity Web3 Security Services
+## PandaSecurity Web3 Security Services
 
 At **PandaSecurity**, we provide security solutions for blockchain projects at different stages of development.
 
@@ -324,7 +324,7 @@ Combining automated analysis with expert review to improve vulnerability discove
 
 ---
 
-# Web3 Launch Security Checklist
+## Web3 Launch Security Checklist
 
 Before deploying your project, confirm:
 

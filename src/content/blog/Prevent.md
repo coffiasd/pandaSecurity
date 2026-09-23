@@ -25,7 +25,7 @@ tags: [
 
 ---
 
-# Overview
+## Overview
 
 Smart contracts are designed to execute financial and business logic automatically. Once deployed, however, that same automation can make vulnerabilities extremely costly.
 

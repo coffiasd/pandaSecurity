@@ -12,7 +12,7 @@ author: "PandaSecurity Team"
 tags: [ "Reentrancy Attack", "Smart Contract Security", "Web3 Audit" ]
 ---
 
-# Reentrancy Attack Explained with Real Examples
+## Reentrancy Attack Explained with Real Examples
 
 Reentrancy is one of the oldest and still most dangerous vulnerabilities in smart contracts.  
 It looks simple on paper, yet it has drained hundreds of millions of dollars over the years.

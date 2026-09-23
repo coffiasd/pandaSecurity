@@ -24,7 +24,7 @@ tags: [
 
 ---
 
-# Overview
+## Overview
 
 Flash loans have become one of the most powerful financial primitives in decentralized finance (DeFi). They allow users to borrow large amounts of assets without collateral, execute transactions, and repay the loan within a single blockchain transaction.
 
@@ -159,7 +159,7 @@ Protection methods include:
 
 ---
 
-# How PandaSecurity Helps Prevent Flash Loan Attacks
+## How PandaSecurity Helps Prevent Flash Loan Attacks
 
 Preventing flash loan attacks requires more than automated vulnerability scanning.
 
@@ -222,7 +222,7 @@ PandaSecurity auditors perform:
 
 This provides deeper security coverage for complex protocols.
 
-# Best Practices to Prevent Flash Loan Attacks
+## Best Practices to Prevent Flash Loan Attacks
 
 DeFi developers should consider the following security practices:
 
@@ -272,7 +272,7 @@ A professional audit can reveal:
 - Smart contract bugs
 - Integration risks
 
-# Why Choose PandaSecurity for DeFi Security Audits?
+## Why Choose PandaSecurity for DeFi Security Audits?
 
 PandaSecurity specializes in blockchain security research and smart contract auditing for Web3 protocols.
 
@@ -289,7 +289,7 @@ Our mission is to help Web3 teams build safer protocols by identifying vulnerabi
 
 Security is not only about fixing bugs — it is about understanding how attackers think.
 
-# Protect Your DeFi Protocol Against Flash Loan Attacks
+## Protect Your DeFi Protocol Against Flash Loan Attacks
 
 Flash loans are a powerful DeFi innovation, but insecure implementations can expose protocols to serious financial risks.
 

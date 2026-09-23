@@ -65,7 +65,7 @@ The sections below explain why each item matters.
 
 ---
 
-# 1. Review Access Control First
+## 1. Review Access Control First
 
 Access control is one of the highest-impact areas in smart contract security.
 
@@ -134,7 +134,7 @@ If the answer is "the attacker can drain the protocol", that role deserves parti
 
 ---
 
-# 2. Check Upgradeability Carefully
+## 2. Check Upgradeability Carefully
 
 Upgradeable contracts introduce another layer of security assumptions.
 
@@ -180,7 +180,7 @@ OpenZeppelin specifically recommends treating upgrade mechanisms and administrat
 
 ---
 
-# 3. Protect Initializers
+## 3. Protect Initializers
 
 Upgradeable contracts often use an initializer instead of a constructor.
 
@@ -220,7 +220,7 @@ Initialization bugs are especially dangerous because they can effectively turn d
 
 ---
 
-# 4. Review Reentrancy
+## 4. Review Reentrancy
 
 Reentrancy is one of the classic smart contract vulnerabilities, and it remains relevant today.
 
@@ -286,7 +286,7 @@ The important question is:
 
 ---
 
-# 5. Review External Calls
+## 5. Review External Calls
 
 External calls are trust boundaries.
 
@@ -326,7 +326,7 @@ Using battle-tested libraries reduces the amount of token-specific behavior your
 
 ---
 
-# 6. Don't Assume Every ERC-20 Behaves the Same
+## 6. Don't Assume Every ERC-20 Behaves the Same
 
 One of the most common mistakes in DeFi development is treating ERC-20 as if every token follows exactly the same behavior.
 
@@ -379,7 +379,7 @@ Whether this approach is appropriate depends on the protocol's intended token mo
 
 ---
 
-# 7. Check Oracle Security
+## 7. Check Oracle Security
 
 Oracle manipulation has become one of the most important DeFi attack surfaces.
 
@@ -419,7 +419,7 @@ The problem becomes much more serious when the manipulated price controls:
 
 ---
 
-# 8. Review Flash-Loan Attack Paths
+## 8. Review Flash-Loan Attack Paths
 
 Flash loans do not create vulnerabilities by themselves.
 
@@ -451,7 +451,7 @@ The real question is whether protocol logic incorrectly assumes that capital mus
 
 ---
 
-# 9. Check Accounting Invariants
+## 9. Check Accounting Invariants
 
 Many serious DeFi vulnerabilities are not obvious "Solidity bugs".
 
@@ -513,7 +513,7 @@ This approach is often more productive than simply searching for known vulnerabi
 
 ---
 
-# 10. Pay Special Attention to ERC-4626 Vaults
+## 10. Pay Special Attention to ERC-4626 Vaults
 
 ERC-4626 vaults deserve their own checklist.
 
@@ -560,7 +560,7 @@ Many accounting vulnerabilities only appear after several state transitions.
 
 ---
 
-# 11. Validate All User Inputs
+## 11. Validate All User Inputs
 
 Never assume users will provide reasonable parameters.
 
@@ -599,7 +599,7 @@ Don't allow invalid state to propagate through several contracts and only fail l
 
 ---
 
-# 12. Check Signature Verification
+## 12. Check Signature Verification
 
 Protocols using off-chain signatures should review:
 
@@ -645,7 +645,7 @@ alone provides a complete signature-security model.
 
 ---
 
-# 13. Be Careful With `tx.origin`
+## 13. Be Careful With `tx.origin`
 
 Avoid using:
 
@@ -667,7 +667,7 @@ Even then, the overall permission architecture still needs to be reviewed.
 
 ---
 
-# 14. Review Denial-of-Service Risks
+## 14. Review Denial-of-Service Risks
 
 Security is not only about stealing money.
 
@@ -698,7 +698,7 @@ OWASP includes **Denial of Service** in its smart contract security categories.
 
 ---
 
-# 15. Don't Ignore `selfdestruct`, ETH Transfers, and Forced ETH
+## 15. Don't Ignore `selfdestruct`, ETH Transfers, and Forced ETH
 
 Developers sometimes assume:
 
@@ -736,7 +736,7 @@ and explicitly decide how unexpected funds should be handled.
 
 ---
 
-# 16. Review Compiler and Dependency Versions
+## 16. Review Compiler and Dependency Versions
 
 The Solidity version matters.
 
@@ -779,7 +779,7 @@ Ethereum's security guidance similarly recommends well-tested libraries and depe
 
 ---
 
-# 17. Write Tests for Attackers, Not Just Users
+## 17. Write Tests for Attackers, Not Just Users
 
 A normal unit test might look like:
 
@@ -809,7 +809,7 @@ A good security test suite should deliberately try to break the protocol.
 
 ---
 
-# 18. Test Invariants and Properties
+## 18. Test Invariants and Properties
 
 Unit tests answer:
 
@@ -843,7 +843,7 @@ Ethereum's security guidance specifically recommends extensive testing and tools
 
 ---
 
-# 19. Run Static Analysis — But Don't Stop There
+## 19. Run Static Analysis — But Don't Stop There
 
 Static analyzers are useful for catching common patterns.
 
@@ -881,7 +881,7 @@ A contract can pass static analysis and still have a critical economic vulnerabi
 
 ---
 
-# 20. Perform Manual State-Transition Analysis
+## 20. Perform Manual State-Transition Analysis
 
 This is where experienced security review becomes especially valuable.
 
@@ -923,7 +923,7 @@ This is especially important for:
 
 ---
 
-# 21. Review Deployment Configuration
+## 21. Review Deployment Configuration
 
 A secure contract can still be deployed insecurely.
 
@@ -946,7 +946,7 @@ Create a deployment checklist and verify every address before sending the transa
 
 ---
 
-# 22. Verify Contracts on the Block Explorer
+## 22. Verify Contracts on the Block Explorer
 
 After deployment:
 
@@ -974,7 +974,7 @@ Verify the resulting state on-chain.
 
 ---
 
-# 23. Monitor the Contract After Deployment
+## 23. Monitor the Contract After Deployment
 
 Security does not end when the contract is deployed.
 
@@ -1000,7 +1000,7 @@ A vulnerability discovered quickly is much easier to contain than one discovered
 
 ---
 
-# 24. Keep an Emergency Response Plan
+## 24. Keep an Emergency Response Plan
 
 Every protocol handling meaningful value should know what happens after an exploit.
 
@@ -1030,7 +1030,7 @@ The important thing is to decide **before** the incident happens.
 
 ---
 
-# A Practical Pre-Deployment Checklist
+## A Practical Pre-Deployment Checklist
 
 Here is a shorter version you can keep next to your codebase.
 
@@ -1112,7 +1112,7 @@ Here is a shorter version you can keep next to your codebase.
 
 ---
 
-# The Most Important Part of Smart Contract Security
+## The Most Important Part of Smart Contract Security
 
 A checklist is useful, but it should not become a substitute for understanding the protocol.
 
@@ -1146,7 +1146,7 @@ That is why a strong smart contract security review combines automated analysis,
 
 ---
 
-# Final Thoughts
+## Final Thoughts
 
 Smart contract security is not a single step at the end of development.
 

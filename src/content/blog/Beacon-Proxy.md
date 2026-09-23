@@ -25,7 +25,7 @@ tags: [
 
 ---
 
-# What Is a Beacon Proxy? How Is It Different from Transparent and UUPS Proxies?
+## What Is a Beacon Proxy? How Is It Different from Transparent and UUPS Proxies?
 
 Upgradeable smart contracts are widely used in DeFi, NFTs, infrastructure protocols, and tokenized real-world assets.
 
@@ -47,7 +47,7 @@ A real-world example can be found in **Robinhood's tokenized stock infrastructur
 
 ---
 
-# What Is a Beacon Proxy?
+## What Is a Beacon Proxy?
 
 A Beacon Proxy is an upgradeable proxy pattern where the proxy does not directly determine its implementation address.
 
@@ -88,7 +88,7 @@ OpenZeppelin describes this as a pattern that allows multiple proxies to be upgr
 
 ---
 
-# How Does a Beacon Proxy Work?
+## How Does a Beacon Proxy Work?
 
 The basic call flow is relatively simple.
 
@@ -151,7 +151,7 @@ while sharing the same implementation logic.
 
 ---
 
-# The Three Main Components
+## The Three Main Components
 
 A Beacon Proxy architecture normally contains three components.
 
@@ -212,7 +212,7 @@ Instead, the code executes through `delegatecall`, meaning the proxy's storage i
 
 ---
 
-# Why Use Beacon Proxy?
+## Why Use Beacon Proxy?
 
 The biggest advantage is **mass upgrades**.
 
@@ -252,7 +252,7 @@ OpenZeppelin specifically identifies tokens, NFT collections, DeFi protocols, an
 
 ---
 
-# Beacon Proxy vs Transparent Proxy
+## Beacon Proxy vs Transparent Proxy
 
 The biggest difference is **where the upgrade control lives**.
 
@@ -326,7 +326,7 @@ This is the key difference.
 
 ---
 
-# Beacon Proxy vs UUPS Proxy
+## Beacon Proxy vs UUPS Proxy
 
 UUPS stands for:
 
@@ -376,7 +376,7 @@ Proxy ──────┘
 
 ---
 
-# Beacon vs Transparent vs UUPS
+## Beacon vs Transparent vs UUPS
 
 A simplified comparison looks like this:
 
@@ -396,7 +396,7 @@ It solves a different architectural problem.
 
 ---
 
-# A Real-World Example: Robinhood Stock Tokens
+## A Real-World Example: Robinhood Stock Tokens
 
 One of the most interesting examples of Beacon Proxy usage is **Robinhood Chain's tokenized stock infrastructure**.
 
@@ -464,7 +464,7 @@ If the shared token implementation needs to be upgraded, the Beacon can be upgra
 
 ---
 
-# Why Beacon Proxy Makes Sense for Stock Tokens
+## Why Beacon Proxy Makes Sense for Stock Tokens
 
 Consider a platform with 500 tokenized stocks.
 
@@ -501,7 +501,7 @@ This is exactly the kind of architecture where Beacon Proxy provides significant
 
 ---
 
-# But Beacon Proxy Creates a Major Security Risk
+## But Beacon Proxy Creates a Major Security Risk
 
 The same feature that makes Beacon Proxy powerful also makes it dangerous.
 
@@ -542,7 +542,7 @@ This is significantly different from a system where each proxy has an independen
 
 ---
 
-# Beacon Ownership Should Be Audited Carefully
+## Beacon Ownership Should Be Audited Carefully
 
 When auditing a Beacon Proxy architecture, one of the first questions should be:
 
@@ -577,7 +577,7 @@ The Beacon owner is therefore often one of the most important privileged roles i
 
 ---
 
-# Storage Layout Is Still Critical
+## Storage Layout Is Still Critical
 
 Beacon Proxy does not eliminate the normal storage-layout risks associated with upgradeable contracts.
 
@@ -611,7 +611,7 @@ OpenZeppelin's upgrade tooling includes validation mechanisms intended to detect
 
 ---
 
-# Beacon Proxy Audit Checklist
+## Beacon Proxy Audit Checklist
 
 When auditing a Beacon Proxy system, security researchers should inspect at least the following areas.
 
@@ -682,7 +682,7 @@ This creates a potentially much larger blast radius.
 
 ---
 
-# The Blast Radius Is the Key Security Difference
+## The Blast Radius Is the Key Security Difference
 
 This is perhaps the most important security concept to understand.
 
@@ -724,7 +724,7 @@ The auditor needs to understand the **entire Beacon → Implementation → Proxy
 
 ---
 
-# Beacon Proxy Is Powerful, But Centralization Matters
+## Beacon Proxy Is Powerful, But Centralization Matters
 
 Beacon Proxy provides an elegant solution for managing large numbers of upgradeable contracts.
 
@@ -759,7 +759,7 @@ If any part of this chain is compromised, the consequences can be significant.
 
 ---
 
-# Final Thoughts
+## Final Thoughts
 
 Beacon Proxy is not simply another upgradeable proxy implementation.
 

@@ -59,7 +59,7 @@ And difficult.
 
 ---
 
-# Start With the System, Not the Contract
+## Start With the System, Not the Contract
 
 One of the first mistakes we see in Web3 development is starting with Solidity too early.
 
@@ -122,7 +122,7 @@ already tells us much more about what needs to be protected than a list of funct
 
 ---
 
-# The Most Important Solidity Skill Is Knowing What Must Never Happen
+## The Most Important Solidity Skill Is Knowing What Must Never Happen
 
 Developers often write tests like:
 
@@ -171,7 +171,7 @@ Ethereum's secure-development guidance similarly recommends documenting critical
 
 ---
 
-# Solidity Makes External Contracts Look Too Friendly
+## Solidity Makes External Contracts Look Too Friendly
 
 One of the biggest conceptual differences between Solidity and traditional application development is composability.
 
@@ -220,7 +220,7 @@ Once you understand that **control can leave your contract whenever you interact
 
 ---
 
-# Your Token Is Not Necessarily a Normal ERC-20
+## Your Token Is Not Necessarily a Normal ERC-20
 
 Another common development assumption is:
 
@@ -300,7 +300,7 @@ The important part is that the behavior is deliberate.
 
 ---
 
-# Most Financial Bugs Are Really Unit Bugs
+## Most Financial Bugs Are Really Unit Bugs
 
 Solidity has a lot of `uint256`.
 
@@ -358,7 +358,7 @@ Solidity 0.8.x prevents many arithmetic overflow and underflow cases automatical
 
 ---
 
-# Rounding Is Part of the Business Logic
+## Rounding Is Part of the Business Logic
 
 Consider:
 
@@ -415,7 +415,7 @@ That is a much more useful question.
 
 ---
 
-# Don't Make the Contract More Complicated Than It Needs to Be
+## Don't Make the Contract More Complicated Than It Needs to Be
 
 Solidity gives developers a lot of power.
 
@@ -471,7 +471,7 @@ It is removing 200 lines of unnecessary code.
 
 ---
 
-# Assembly Should Have a Reason
+## Assembly Should Have a Reason
 
 Inline assembly can be useful.
 
@@ -508,7 +508,7 @@ The Ethereum security guidance has historically recommended avoiding inline asse
 
 ---
 
-# Upgradeability Changes the Meaning of "Immutable"
+## Upgradeability Changes the Meaning of "Immutable"
 
 Many modern protocols are upgradeable.
 
@@ -564,7 +564,7 @@ This is why development documentation should explain not only what the contract 
 
 ---
 
-# Testing Should Try to Break the Protocol
+## Testing Should Try to Break the Protocol
 
 There is a point in development where adding another happy-path unit test gives diminishing returns.
 
@@ -638,7 +638,7 @@ That shift in mindset is one of the biggest differences between ordinary applica
 
 ---
 
-# A Transaction Is Not Necessarily One Operation
+## A Transaction Is Not Necessarily One Operation
 
 Another thing we keep in mind during reviews is that attackers don't think in terms of individual functions.
 
@@ -684,7 +684,7 @@ Thinking about it this way changes how you write both the code and the tests.
 
 ---
 
-# Don't Leave Security Until the Audit
+## Don't Leave Security Until the Audit
 
 A common workflow looks like this:
 
@@ -732,7 +732,7 @@ Ethereum's developer documentation explicitly recommends code review, testing, s
 
 ---
 
-# What We Look For at PandaSecurity
+## What We Look For at PandaSecurity
 
 This is also where our development and audit work overlap.
 
@@ -794,7 +794,7 @@ That is the type of problem we care about at PandaSecurity.
 
 ---
 
-# From Code That Works to Code You Can Trust
+## From Code That Works to Code You Can Trust
 
 There is an important difference between:
 
@@ -828,7 +828,7 @@ The Solidity documentation itself points out that even bug-free source code does
 
 ---
 
-# The PandaSecurity Approach
+## The PandaSecurity Approach
 
 We think smart contract development should have security built into the process from the beginning.
 
@@ -856,7 +856,7 @@ And the final contract benefits from both perspectives.
 
 ---
 
-# Final Thoughts
+## Final Thoughts
 
 The hardest part of Solidity is not learning the syntax.
 

@@ -41,7 +41,7 @@ At **PandaSecurity**, we often see teams ask the same question:
 
 The answer depends on the stage of development, but there are several important moments when a security review should be considered.
 
-# Before Mainnet Deployment
+## Before Mainnet Deployment
 
 The most common time to audit a smart contract is before launching on mainnet.
 
@@ -66,7 +66,7 @@ A mainnet deployment should be treated as a security milestone, not just a techn
 
 Once contracts are deployed and users deposit funds, fixing vulnerabilities becomes much more difficult.
 
-# Before Launching a Token or DeFi Protocol
+## Before Launching a Token or DeFi Protocol
 
 Token launches and DeFi deployments often involve significant financial risk.
 
@@ -97,7 +97,7 @@ For example:
 
 A security review helps identify these risks before they affect users.
 
-# Before Handling Significant User Funds
+## Before Handling Significant User Funds
 
 The amount of value secured by a contract is an important factor when deciding whether to audit.
 
@@ -121,7 +121,7 @@ Common targets include:
 
 A smart contract that manages valuable assets should undergo professional security review before becoming a high-value target.
 
-# After Major Code Changes or Upgrades
+## After Major Code Changes or Upgrades
 
 Many security incidents happen after protocols update previously audited contracts.
 
@@ -139,7 +139,7 @@ Even a small modification can affect previously secure assumptions.
 
 For upgradeable contracts, every major implementation change should be treated as a new security review opportunity.
 
-# Before Integrating External Protocols
+## Before Integrating External Protocols
 
 Modern DeFi protocols rarely operate independently.
 
@@ -162,7 +162,7 @@ Before integrating another protocol, teams should evaluate:
 
 Many DeFi exploits happen not because one contract is broken, but because multiple systems interact in unexpected ways.
 
-# After Internal Testing Is Complete
+## After Internal Testing Is Complete
 
 An audit should not replace internal testing.
 
@@ -178,7 +178,7 @@ Auditors are most effective when reviewing a stable codebase.
 
 Frequent unfinished changes during an audit can reduce the effectiveness of the review.
 
-# Signs Your Smart Contract Needs an Audit
+## Signs Your Smart Contract Needs an Audit
 
 Your project should strongly consider a security audit if:
 
@@ -193,7 +193,7 @@ Your project should strongly consider a security audit if:
 
 These situations create additional attack surfaces that require careful analysis.
 
-# What Happens During a Smart Contract Audit?
+## What Happens During a Smart Contract Audit?
 
 A professional audit typically includes several stages.
 
@@ -238,7 +238,7 @@ The final report usually includes:
 - impact analysis
 - recommended fixes
 
-# Why Smart Contract Audits Matter
+## Why Smart Contract Audits Matter
 
 Smart contract security is different from traditional software security.
 
@@ -259,7 +259,7 @@ They also help teams:
 - build user confidence
 - prepare for mainnet operations
 
-# How PandaSecurity Helps Web3 Projects
+## How PandaSecurity Helps Web3 Projects
 
 At **PandaSecurity**, we provide smart contract security services focused on identifying real-world attack scenarios.
 
@@ -273,7 +273,7 @@ Our security reviews cover:
 
 We combine deep blockchain security experience with practical testing methodologies to help Web3 teams build safer protocols.
 
-# Conclusion
+## Conclusion
 
 The best time to audit a smart contract is before it becomes a target.
 

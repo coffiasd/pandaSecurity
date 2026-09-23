@@ -1,22 +1,11 @@
 ---
 import Container from "@/components/container.astro";
 import Link from "@/components/ui/link.astro";
-import Dropdown from "./dropdown.astro";
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
 import { Icon } from "astro-icon/components";
 import { SOCIALS } from "@/consts";
 
 const menuitems = [
-  {
-    title: "Features",
-    path: "#",
-    children: [
-      { title: "Action", path: "/" },
-      { title: "Another action", path: "#" },
-      { title: "Dropdown Submenu", path: "#" },
-      { title: "404 Page", path: "/404" },
-    ],
-  },
   {
     title: "About",
     path: "/about",
@@ -24,6 +13,10 @@ const menuitems = [
   {
     title: "Blog",
     path: "/blog",
+  },
+  {
+    title: "Pricing",
+    path: "/pricing",
   },
   {
     title: "Contact",

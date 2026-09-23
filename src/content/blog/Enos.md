@@ -52,7 +52,7 @@ The attacker exploited this by causing the vault to overestimate asset value, re
 
 These inflated shares were later redeemed for underlying assets, extracting value from existing vault users.
 
-# Root Cause Analysis
+## Root Cause Analysis
 
 The vulnerable price calculation chain:
 
@@ -80,7 +80,7 @@ The protocol relied on Uniswap V3 oracle data to calculate token prices.
 
 The issue was not caused by Uniswap V3 itself. The problem was the oracle configuration and the lack of validation around TWAP parameters.
 
-# Incorrect Uniswap V3 TWAP Configuration
+## Incorrect Uniswap V3 TWAP Configuration
 
 Uniswap V3 TWAP pricing uses:
 
@@ -120,7 +120,7 @@ Incorrect TWAP calculation
 Wrong token valuation
 ```
 
-# Missing Oracle Security Checks
+## Missing Oracle Security Checks
 
 ## 1. Missing TWAP Window Validation
 
@@ -178,7 +178,7 @@ Protocols should evaluate:
 
 before using a pool as a critical price source.
 
-# Attack Flow
+## Attack Flow
 
 The attack can be summarized as:
 
@@ -217,7 +217,7 @@ The exploit was enabled by the combination of:
 - missing price sanity checks
 - vulnerable liquidity conditions
 
-# Security Lessons for DeFi Developers
+## Security Lessons for DeFi Developers
 
 ## Never Trust Oracle Configuration Without Validation
 
@@ -269,7 +269,7 @@ However, DeFi protocols also require:
 - flash loan analysis
 - invariant testing
 
-# How PandaSecurity Helps Secure Web3 Protocols
+## How PandaSecurity Helps Secure Web3 Protocols
 
 At **PandaSecurity**, we focus on identifying real-world attack paths in Web3 systems.
 
@@ -287,7 +287,7 @@ A protocol may appear secure at the contract level while still containing danger
 
 PandaSecurity helps Web3 teams identify these risks before attackers do.
 
-# Conclusion
+## Conclusion
 
 The Enso Finance DPI Strategy Vault incident demonstrates that oracle security is a fundamental requirement for DeFi protocols.
 

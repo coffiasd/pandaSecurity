@@ -53,7 +53,7 @@ This makes proactive security reviews and smart contract audits essential for ev
 
 ---
 
-# 1. Reentrancy Vulnerabilities
+## 1. Reentrancy Vulnerabilities
 
 Reentrancy remains one of the most well-known smart contract vulnerabilities.
 
@@ -72,7 +72,7 @@ Modern DeFi protocols should implement proper state management, checks-effects-i
 
 ---
 
-# 2. Price Oracle Manipulation
+## 2. Price Oracle Manipulation
 
 Many DeFi applications depend on external price feeds for:
 
@@ -95,7 +95,7 @@ Oracle security is one of the most important areas reviewed during a DeFi smart 
 
 ---
 
-# 3. Flash Loan Attacks
+## 3. Flash Loan Attacks
 
 Flash loans are powerful DeFi primitives that allow users to borrow large amounts of assets within a single transaction.
 
@@ -112,7 +112,7 @@ Many historical DeFi exploits involved flash loans combined with another underly
 
 ---
 
-# 4. Incorrect Accounting Logic
+## 4. Incorrect Accounting Logic
 
 Accounting errors are among the most dangerous DeFi vulnerabilities because they are often difficult to detect.
 
@@ -130,7 +130,7 @@ At PandaSecurity, our security researchers focus heavily on protocol logic analy
 
 ---
 
-# 5. Access Control Vulnerabilities
+## 5. Access Control Vulnerabilities
 
 DeFi protocols usually contain privileged functions that control important operations.
 
@@ -155,7 +155,7 @@ A single access control vulnerability can compromise an entire protocol.
 
 ---
 
-# 6. Governance Attacks
+## 6. Governance Attacks
 
 Many DeFi protocols use decentralized governance systems where token holders vote on protocol changes.
 
@@ -172,7 +172,7 @@ Projects should carefully design governance rules and implement protections agai
 
 ---
 
-# 7. Smart Contract Upgrade Risks
+## 7. Smart Contract Upgrade Risks
 
 Upgradeable contracts provide flexibility but also introduce additional security considerations.
 
@@ -187,7 +187,7 @@ A poorly designed upgrade mechanism can allow attackers to completely replace pr
 
 ---
 
-# 8. Lack of Comprehensive Testing
+## 8. Lack of Comprehensive Testing
 
 Many DeFi vulnerabilities exist because contracts are deployed without sufficient testing.
 

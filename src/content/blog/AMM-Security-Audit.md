@@ -57,7 +57,7 @@ And a reentrancy bug can turn an otherwise correct accounting system into a pool
 
 ---
 
-# What Is an AMM?
+## What Is an AMM?
 
 An Automated Market Maker allows users to trade assets against liquidity held in smart contracts rather than relying on a traditional order book.
 
@@ -87,7 +87,7 @@ If an attacker can manipulate that state in a way the protocol does not expect, 
 
 ---
 
-# Why AMMs Are Difficult to Audit
+## Why AMMs Are Difficult to Audit
 
 An AMM usually has several interacting components:
 
@@ -137,7 +137,7 @@ The important question is:
 
 ---
 
-# 1. Verify the AMM's Core Invariant
+## 1. Verify the AMM's Core Invariant
 
 The first step in an AMM security audit is understanding the mathematical invariant.
 
@@ -186,7 +186,7 @@ A mathematically correct formula can still be implemented incorrectly.
 
 ---
 
-# 2. Reserve Accounting Is Critical
+## 2. Reserve Accounting Is Critical
 
 One of the most important questions in an AMM audit is:
 
@@ -239,7 +239,7 @@ If another function trusts the wrong value, the discrepancy may become exploitab
 
 ---
 
-# 3. Check `skim()` and `sync()`-Style Logic
+## 3. Check `skim()` and `sync()`-Style Logic
 
 AMMs sometimes expose functions that reconcile token balances and internal reserves.
 
@@ -275,7 +275,7 @@ A function that looks like simple bookkeeping can become security-critical when 
 
 ---
 
-# 4. Never Treat the Spot Price as Automatically Safe
+## 4. Never Treat the Spot Price as Automatically Safe
 
 A classic AMM price is derived from reserves:
 
@@ -314,7 +314,7 @@ This is one of the most important AMM security issues.
 
 ---
 
-# 5. Flash Loans Make Price Manipulation Worse
+## 5. Flash Loans Make Price Manipulation Worse
 
 Flash loans allow an attacker to temporarily obtain a large amount of capital without providing conventional collateral.
 
@@ -352,7 +352,7 @@ That distinction matters.
 
 ---
 
-# 6. TWAP Is Not a Magic Solution
+## 6. TWAP Is Not a Magic Solution
 
 A common response to spot-price manipulation is to use a Time-Weighted Average Price.
 
@@ -385,7 +385,7 @@ A one-minute TWAP over a thin pool is a very different security model from a lon
 
 ---
 
-# 7. Review Slippage Protection
+## 7. Review Slippage Protection
 
 Users should generally specify acceptable execution bounds.
 
@@ -438,7 +438,7 @@ They are not the same thing.
 
 ---
 
-# 8. Review `amountOut` Calculations
+## 8. Review `amountOut` Calculations
 
 A large part of an AMM audit is mathematical.
 
@@ -489,7 +489,7 @@ Arithmetic errors are particularly dangerous in financial contracts because a ti
 
 ---
 
-# 9. Rounding Can Become an Economic Attack
+## 9. Rounding Can Become an Economic Attack
 
 Consider:
 
@@ -533,7 +533,7 @@ A repeatable rounding error can be a vulnerability.
 
 ---
 
-# 10. Initial Liquidity Deserves Special Attention
+## 10. Initial Liquidity Deserves Special Attention
 
 The first liquidity provider can be a special case.
 
@@ -572,7 +572,7 @@ Do not treat the initial deposit as an ordinary deposit.
 
 ---
 
-# 11. Donation Attacks
+## 11. Donation Attacks
 
 A particularly interesting AMM and vault security issue occurs when tokens can be transferred directly to the pool without going through the expected deposit function.
 
@@ -624,7 +624,7 @@ A vulnerability may only appear after these operations are combined.
 
 ---
 
-# 12. Reentrancy and AMM Callbacks
+## 12. Reentrancy and AMM Callbacks
 
 Modern AMMs frequently interact with external contracts during swaps.
 
@@ -678,7 +678,7 @@ Understand the state machine.
 
 ---
 
-# 13. Flash Swaps Need Their Own Review
+## 13. Flash Swaps Need Their Own Review
 
 Uniswap v2's flash swaps allow a user to receive tokens before paying for them, provided the required assets are returned by the end of the transaction.
 
@@ -719,7 +719,7 @@ That makes callback validation critical.
 
 ---
 
-# 14. Fee Accounting Must Be Exact
+## 14. Fee Accounting Must Be Exact
 
 AMMs generate value from fees.
 
@@ -770,7 +770,7 @@ Administrative fee parameters are part of the security model too.
 
 ---
 
-# 15. Token Decimals Can Break Pricing
+## 15. Token Decimals Can Break Pricing
 
 Not all ERC-20 tokens use 18 decimals.
 
@@ -802,7 +802,7 @@ Every AMM audit should explicitly document the decimal assumptions for each supp
 
 ---
 
-# 16. Fee-on-Transfer Tokens Are a Special Case
+## 16. Fee-on-Transfer Tokens Are a Special Case
 
 Consider:
 
@@ -842,7 +842,7 @@ If the protocol does not account for it correctly, the invariant may no longer r
 
 ---
 
-# 17. Rebasing Tokens Require Extra Care
+## 17. Rebasing Tokens Require Extra Care
 
 Rebasing tokens introduce another unusual situation.
 
@@ -870,7 +870,7 @@ Therefore, supported token types should be explicitly defined.
 
 ---
 
-# 18. Concentrated Liquidity Changes the Attack Surface
+## 18. Concentrated Liquidity Changes the Attack Surface
 
 Traditional constant-product AMMs distribute liquidity across the entire price curve.
 
@@ -909,7 +909,7 @@ That is a good illustration of how much more complex concentrated-liquidity AMMs
 
 ---
 
-# 19. Check `sqrtPriceX96` and Fixed-Point Math
+## 19. Check `sqrtPriceX96` and Fixed-Point Math
 
 If your AMM uses concentrated liquidity, fixed-point arithmetic becomes a major part of the audit.
 
@@ -947,7 +947,7 @@ and verify that calculations remain within expected bounds.
 
 ---
 
-# 20. Check Tick Boundary Conditions
+## 20. Check Tick Boundary Conditions
 
 For concentrated liquidity, liquidity changes when price crosses ticks.
 
@@ -994,7 +994,7 @@ rather than testing only random prices.
 
 ---
 
-# 21. Check Minimum and Maximum Swap Amounts
+## 21. Check Minimum and Maximum Swap Amounts
 
 AMMs should enforce reasonable bounds.
 
@@ -1026,7 +1026,7 @@ An AMM should define what happens when someone attempts to trade a substantial p
 
 ---
 
-# 22. Check Liquidity Withdrawal Logic
+## 22. Check Liquidity Withdrawal Logic
 
 LP withdrawal is another critical area.
 
@@ -1070,7 +1070,7 @@ unless the protocol explicitly allows otherwise.
 
 ---
 
-# 23. Check Protocol-Owned Liquidity
+## 23. Check Protocol-Owned Liquidity
 
 If the protocol itself owns LP positions, additional risks appear.
 
@@ -1098,7 +1098,7 @@ This is another reason AMM spot prices should not automatically be treated as tr
 
 ---
 
-# 24. Review Administrative Controls
+## 24. Review Administrative Controls
 
 An AMM may contain privileged functions such as:
 
@@ -1129,7 +1129,7 @@ OWASP's 2025 ranking puts access-control vulnerabilities at #1, making privilege
 
 ---
 
-# 25. AMM Oracle Integration Should Be Treated as a Separate Risk
+## 25. AMM Oracle Integration Should Be Treated as a Separate Risk
 
 A pool may be secure as an exchange but unsafe as an oracle.
 
@@ -1161,7 +1161,7 @@ Therefore:
 
 ---
 
-# 26. Test Multi-Transaction Attack Sequences
+## 26. Test Multi-Transaction Attack Sequences
 
 One of the biggest mistakes in DeFi testing is testing functions independently.
 
@@ -1232,7 +1232,7 @@ The interaction between individually safe functions is often where the interesti
 
 ---
 
-# 27. Build AMM Invariants Before Testing
+## 27. Build AMM Invariants Before Testing
 
 A strong AMM audit starts by writing down the properties the system must preserve.
 
@@ -1281,7 +1281,7 @@ These invariants can then be tested with fuzzing and invariant testing.
 
 ---
 
-# 28. Recommended AMM Security Testing
+## 28. Recommended AMM Security Testing
 
 A practical AMM testing stack can include:
 
@@ -1319,7 +1319,7 @@ and especially their boundary conditions.
 
 ---
 
-# AMM Security Audit Checklist
+## AMM Security Audit Checklist
 
 Before deploying an AMM, review the following.
 
@@ -1408,7 +1408,7 @@ Before deploying an AMM, review the following.
 
 ---
 
-# What an AMM Security Audit Should Actually Find
+## What an AMM Security Audit Should Actually Find
 
 A useful AMM audit should go beyond a list of generic findings.
 
@@ -1440,7 +1440,7 @@ These questions are much closer to the real economic attack surface than simply 
 
 ---
 
-# Final Thoughts
+## Final Thoughts
 
 AMM security is fundamentally about **protecting economic invariants under adversarial conditions**.
 

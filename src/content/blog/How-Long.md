@@ -12,7 +12,7 @@ author: "PandaSecurity Team"
 tags: [ "Smart Contract Audit", "Audit Timeline", "Web3 Security" ]
 ---
 
-# How Long Does a Smart Contract Audit Take?
+## How Long Does a Smart Contract Audit Take?
 
 One of the first questions every project team asks is: “How long will the audit take?”  
 The honest answer is almost always “it depends.” But that does not mean the process is mysterious. After reviewing dozens of engagements at Panda Security, we can give clear ranges and explain exactly what drives the timeline.

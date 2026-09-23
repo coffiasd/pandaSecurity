@@ -25,7 +25,7 @@ tags: [
 
 ---
 
-# What Happens During a Smart Contract Audit?
+## What Happens During a Smart Contract Audit?
 
 When people hear the words **smart contract audit**, they often imagine an auditor opening Solidity files and searching for vulnerabilities.
 
@@ -67,7 +67,7 @@ The exact process varies between audit firms and protocols, but the fundamental 
 
 ---
 
-# 1. Defining the Audit Scope
+## 1. Defining the Audit Scope
 
 The first step is determining **what is actually being audited**.
 
@@ -131,7 +131,7 @@ This establishes exactly what the security assessment covers.
 
 ---
 
-# 2. Understanding the Protocol Before Reading the Code
+## 2. Understanding the Protocol Before Reading the Code
 
 One of the biggest mistakes in smart contract auditing is immediately opening Solidity files and looking for common vulnerability patterns.
 
@@ -189,7 +189,7 @@ Without understanding these flows, it is easy to miss vulnerabilities that span 
 
 ---
 
-# 3. Architecture Mapping
+## 3. Architecture Mapping
 
 After understanding the protocol at a high level, auditors map the contract architecture.
 
@@ -232,7 +232,7 @@ This architecture map becomes the foundation for the rest of the audit.
 
 ---
 
-# 4. Identifying Trust Boundaries
+## 4. Identifying Trust Boundaries
 
 Not every actor in a protocol has the same permissions.
 
@@ -282,7 +282,7 @@ A function can be technically protected and still represent a dangerous centrali
 
 ---
 
-# 5. Threat Modeling
+## 5. Threat Modeling
 
 Once the architecture is understood, the auditor starts thinking like an attacker.
 
@@ -328,7 +328,7 @@ And asks:
 
 ---
 
-# 6. Entry Point Analysis
+## 6. Entry Point Analysis
 
 A useful audit technique is to enumerate all externally reachable entry points.
 
@@ -370,7 +370,7 @@ This process is particularly useful for discovering attack paths that span sever
 
 ---
 
-# 7. Manual Code Review
+## 7. Manual Code Review
 
 This is where a large part of professional auditing work happens.
 
@@ -456,7 +456,7 @@ The auditor must determine whether the behavior can actually violate a security 
 
 ---
 
-# 8. Checking Protocol Invariants
+## 8. Checking Protocol Invariants
 
 One of the most powerful parts of a smart contract audit is identifying **invariants**.
 
@@ -504,7 +504,7 @@ This mindset often finds more interesting vulnerabilities than simple pattern ma
 
 ---
 
-# 9. Automated Security Analysis
+## 9. Automated Security Analysis
 
 Manual review is usually combined with automated tools.
 
@@ -543,7 +543,7 @@ They generally cannot fully understand the economic intent of a protocol.
 
 ---
 
-# 10. Fuzzing
+## 10. Fuzzing
 
 Fuzzing tests a contract with many unexpected inputs.
 
@@ -580,7 +580,7 @@ The fuzzer attempts to find a sequence of operations that violates the assertion
 
 ---
 
-# 11. Invariant Testing
+## 11. Invariant Testing
 
 Invariant testing takes this concept further.
 
@@ -611,7 +611,7 @@ This is extremely useful for DeFi protocols because many vulnerabilities only ap
 
 ---
 
-# 12. Attack Path Construction
+## 12. Attack Path Construction
 
 Finding suspicious code is not enough.
 
@@ -657,7 +657,7 @@ This is much stronger evidence than simply saying:
 
 ---
 
-# 13. Proof of Concept
+## 13. Proof of Concept
 
 For serious findings, auditors may create a Proof of Concept (PoC).
 
@@ -694,7 +694,7 @@ It also reduces the possibility of reporting theoretical issues that cannot actu
 
 ---
 
-# 14. Severity Classification
+## 14. Severity Classification
 
 Once vulnerabilities are validated, they are categorized by severity.
 
@@ -746,7 +746,7 @@ The finding does not represent a direct vulnerability but may improve code quali
 
 ---
 
-# 15. Writing a Finding
+## 15. Writing a Finding
 
 A professional finding should be reproducible.
 
@@ -801,7 +801,7 @@ The finding should explain **why the vulnerability exists**, not merely point to
 
 ---
 
-# 16. Communicating Findings With the Development Team
+## 16. Communicating Findings With the Development Team
 
 An audit is not simply a document delivered at the end.
 
@@ -837,7 +837,7 @@ Conversely, a behavior developers believe is impossible may actually be reachabl
 
 ---
 
-# 17. Developers Fix the Vulnerabilities
+## 17. Developers Fix the Vulnerabilities
 
 After findings are delivered, developers modify the code.
 
@@ -859,7 +859,7 @@ The fixes themselves need to be reviewed.
 
 ---
 
-# 18. Re-audit / Remediation Review
+## 18. Re-audit / Remediation Review
 
 This stage is often underestimated.
 
@@ -900,7 +900,7 @@ This is why re-auditing is an important part of the security process.
 
 ---
 
-# 19. Regression Testing
+## 19. Regression Testing
 
 Security fixes should not break existing functionality.
 
@@ -935,7 +935,7 @@ A security patch should eliminate the vulnerability without creating a new proto
 
 ---
 
-# 20. Final Audit Report
+## 20. Final Audit Report
 
 After the review and remediation process is complete, the audit team prepares the final report.
 
@@ -992,7 +992,7 @@ This gives users and stakeholders a clear picture of the security state at the t
 
 ---
 
-# 21. What Happens After the Audit?
+## 21. What Happens After the Audit?
 
 A smart contract audit does not mean:
 
@@ -1033,7 +1033,7 @@ Security should be treated as a continuous process.
 
 ---
 
-# 22. A Complete Modern Smart Contract Audit Workflow
+## 22. A Complete Modern Smart Contract Audit Workflow
 
 Putting everything together, a professional audit can be represented as:
 
@@ -1096,7 +1096,7 @@ Putting everything together, a professional audit can be represented as:
 
 ---
 
-# 23. What Makes a Good Smart Contract Audit?
+## 23. What Makes a Good Smart Contract Audit?
 
 Not every audit provides the same level of security assurance.
 
@@ -1143,7 +1143,7 @@ The fix needs to be verified as well.
 
 ---
 
-# 24. Why Manual Security Research Still Matters
+## 24. Why Manual Security Research Still Matters
 
 Modern security tooling is extremely powerful.
 
@@ -1191,7 +1191,7 @@ They are trying to answer:
 
 ---
 
-# Final Thoughts
+## Final Thoughts
 
 A smart contract audit is a structured security investigation.
 

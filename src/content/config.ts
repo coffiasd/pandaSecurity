@@ -12,6 +12,7 @@ const blogCollection = defineCollection({
       alt: z.string(),
     }),
     publishDate: z.string().transform(str => new Date(str)),
+    updatedDate: z.string().transform(str => new Date(str)).optional(),
     author: z.string().default('PandaSecurity'),
     category: z.string(),
     tags: z.array(z.string()),
