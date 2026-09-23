@@ -5,7 +5,7 @@ snippet: "A missing authorization check in an unverified Ethereum order factory 
 image:
   src: "https://fastly.picsum.photos/id/914/1200/630.jpg?hmac=xnMscRofuPlk3BISRe_d1UazR7QJMHOdSTK_RWDw7OU"
   alt: "Order factory access-control exploit showing an attacker inserted as seller between buyers and escrowed ETH"
-publishDate: "2026-09-23 09:00"
+publishDate: "2026-09-23 00:00"
 category: "Security Research"
 author: "PandaSecurity Team"
 tags:
