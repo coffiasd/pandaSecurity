@@ -5,6 +5,10 @@ import Features from "@/components/features.astro";
 import Hero from "@/components/hero.astro";
 import Logos from "@/components/logos.astro";
 import Layout from "@/layouts/Layout.astro";
+import PostCards from "@/components/postcards.astro";
+import { getPublishedPosts } from "@/utils/posts";
+
+const latestPosts = (await getPublishedPosts()).slice(0, 8);
 ---
 
 <Layout
@@ -14,6 +18,19 @@ import Layout from "@/layouts/Layout.astro";
     <Hero />
     <Features />
     <Logos />
+    <section class="mt-24 max-w-4xl mx-auto">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <h2 class="text-3xl lg:text-4xl font-bold lg:tracking-tight">Latest articles</h2>
+        <a href="/blog/" class="text-slate-600 hover:text-slate-900 whitespace-nowrap">View all posts →</a>
+      </div>
+      <PostCards posts={latestPosts} />
+      <nav aria-label="Site pages" class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-slate-600">
+        <a href="/pricing/" class="hover:text-slate-900">Audit pricing</a>
+        <a href="/about/" class="hover:text-slate-900">About PandaSecurity</a>
+        <a href="/contact/" class="hover:text-slate-900">Request an audit</a>
+        <a href="/blog/" class="hover:text-slate-900">Security blog</a>
+      </nav>
+    </section>
     <Cta />
   </Container>
 </Layout>
