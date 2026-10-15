@@ -8,19 +8,19 @@ import { SOCIALS } from "@/consts";
 const menuitems = [
   {
     title: "About",
-    path: "/about",
+    path: "/about/",
   },
   {
     title: "Blog",
-    path: "/blog",
+    path: "/blog/",
   },
   {
     title: "Pricing",
-    path: "/pricing",
+    path: "/pricing/",
   },
   {
     title: "Contact",
-    path: "/contact",
+    path: "/contact/",
   },
 ];
 ---
@@ -35,7 +35,12 @@ const menuitems = [
           >
         </a>
         <div class="block lg:hidden">
-          <MenuIcon class="w-4 h-4 text-gray-800" />
+          <MenuIcon class="w-4 h-4 text-gray-800">
+            <svg fill="currentColor" class="w-4 h-4 text-gray-800" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="astronav-close-icon astronav-toggle hidden" fill-rule="evenodd" clip-rule="evenodd" d="M18.278 16.864a1 1 0 01-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 01-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 011.414-1.414l4.829 4.828 4.828-4.828a1 1 0 111.414 1.414l-4.828 4.829 4.828 4.828z"></path>
+              <path class="astronav-open-icon astronav-toggle" fill-rule="evenodd" d="M4 5h16a1 1 0 010 2H4a1 1 0 110-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2z"></path>
+            </svg>
+          </MenuIcon>
         </div>
       </div>
       <MenuItems class="hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0 lg:items-center">
