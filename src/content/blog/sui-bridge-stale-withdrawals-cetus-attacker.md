@@ -6,7 +6,7 @@ image: {
     src: "https://picsum.photos/id/1067/1200/630.jpg",
     alt: "Diagram of stale Sui Bridge withdrawals being finalized on Ethereum and paid to the Cetus attacker's address"
 }
-publishDate: "2026-10-17 00:00"
+publishDate: "2026-10-16 23:00"
 category: "Web3 Security"
 author: "PandaSecurity Team"
 tags: [
