@@ -1,64 +1,294 @@
 ---
-import { getCollection } from "astro:content";
-import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
-import Sectionhead from "@/components/sectionhead.astro";
+import Link from "@/components/ui/link.astro";
 
-// Filter team entries with 'draft: false' & date before current date
-const publishedTeamMembers = await getCollection("team", ({ data }) => {
-  return !data.draft && data.publishDate < new Date();
-});
+const principles = [
+  {
+    number: "01",
+    title: "Context before findings",
+    description: "We begin with architecture, trust boundaries, privileged roles, and value flows. A finding only matters when its impact is understood in the context of the protocol.",
+  },
+  {
+    number: "02",
+    title: "Adversarial by default",
+    description: "We examine how assumptions fail under flash liquidity, manipulated prices, unusual token behavior, reentrancy, and hostile transaction ordering.",
+  },
+  {
+    number: "03",
+    title: "Useful after delivery",
+    description: "Reports are written for action: reproducible findings, clear severity, practical remediation, and verification of security-critical fixes.",
+  },
+];
+
+const capabilities = [
+  { title: "Smart contract audits", description: "Manual review of Solidity and EVM systems, supported by static analysis, targeted fuzzing, and invariant testing." },
+  { title: "Security-led development", description: "Audit-ready contracts, tests, deployment tooling, and architecture built around explicit security assumptions." },
+  { title: "DeFi risk analysis", description: "Review of accounting, oracle dependencies, economic incentives, liquidity assumptions, and protocol integrations." },
+  { title: "Remediation verification", description: "Focused review of fixes to confirm that root causes are addressed without introducing new failure modes." },
+];
+
+const process = [
+  { step: "Scope", detail: "Define the code, commit, integrations, assumptions, exclusions, and delivery requirements." },
+  { step: "Model", detail: "Map assets, actors, privileges, trust boundaries, invariants, and realistic attacker capabilities." },
+  { step: "Review", detail: "Combine manual analysis with focused tooling and attack-driven testing of critical state transitions." },
+  { step: "Resolve", detail: "Deliver findings, discuss remediation, verify fixes, and close with an updated final report." },
+];
+
+const focusAreas = [
+  "AMMs and decentralized exchanges",
+  "Vaults, staking, and reward systems",
+  "Lending, collateral, and liquidation logic",
+  "Oracle and external protocol integrations",
+  "Upgradeable contracts and access control",
+  "Token launches and custom asset logic",
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About PandaSecurity",
+  description: "PandaSecurity is a Web3 security practice focused on smart contract audits, DeFi protocol security, and security-led EVM development.",
+  url: "https://www.panda-security.xyz/about/",
+  mainEntity: {
+    "@type": "ProfessionalService",
+    name: "PandaSecurity",
+    areaServed: "Worldwide",
+    knowsAbout: ["Smart contract audits", "Solidity", "EVM", "DeFi security", "Protocol security", "Vulnerability research"],
+  },
+};
 ---
 
 <Layout
-  title="About"
-  description="Meet PandaSecurity — smart contract security researchers and EVM developers. Ranked #24 on Code4rena, with production DeFi audit experience across Code4rena, Sherlock, Cantina, and Immunefi."
+  title="About PandaSecurity"
+  description="PandaSecurity provides smart contract audits, DeFi protocol security reviews, vulnerability research, and security-led EVM development for Web3 teams."
+  structuredData={structuredData}
 >
-  <Container>
-    <Sectionhead>
-      <Fragment slot="title">About</Fragment>
-      <Fragment slot="desc">We are a small passionate team.</Fragment>
-    </Sectionhead>
-
-    <div class="flex flex-col gap-3 mx-auto max-w-4xl mt-16">
-      <h2 class="font-bold text-3xl text-gray-800">
-        Empowering the protocol with PandaSecurity.
-      </h2>
-      <p class="text-lg leading-relaxed text-slate-500">
-      Smart contract security researcher and EVM developer specializing in DeFi protocol security, vulnerability research, and secure smart contract development.</br></br>
-
-      Ranked #24 on Code4rena over the past year, with extensive experience auditing production-grade DeFi protocols through competitive security reviews on platforms including Code4rena, Sherlock, Cantina, and Immunefi.</br></br>
-
-      Experienced in identifying high-impact vulnerabilities across complex DeFi systems, including economic exploits, access control issues, oracle manipulation, reentrancy vulnerabilities, accounting flaws, and protocol design weaknesses.</br></br>
-
-      Beyond security research, We have hands-on Web3 engineering experience, having built and shipped multiple decentralized applications, DeFi tools, and blockchain infrastructure projects through hackathons and independent development.
-      </p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-10 mx-auto max-w-4xl mt-12">
-      {
-        publishedTeamMembers.map((teamMemberEntry) => (
-          <div class="group">
-            <div class="w-full aspect-square">
-              <Picture
-                src={teamMemberEntry.data.avatar.src}
-                alt={teamMemberEntry.data.avatar.alt}
-                sizes="(max-width: 800px) 100vw, 400px"
-                width={400}
-                height={400}
-                class="w-full rounded-sm transition group-hover:-translate-y-1 group-hover:shadow-xl bg-white object-cover object-center aspect-square"
-              />
-            </div>
-
-            <div class="mt-4 text-center">
-              <h2 class="text-lg text-gray-800">{teamMemberEntry.data.name}</h2>
-              <h3 class="text-sm text-slate-500">
-                {teamMemberEntry.data.title}
-              </h3>
+  <main>
+    <section class="hero-section">
+      <Container>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">About PandaSecurity</p>
+            <h1>Security research for code that controls real value.</h1>
+            <p class="hero-description">PandaSecurity is a Web3 security practice focused on smart contract audits, protocol review, and security-led EVM development. We help teams understand risk before their code reaches mainnet.</p>
+            <div class="hero-actions">
+              <Link href="/contact/">Discuss your project</Link>
+              <Link href="/blog/" style="outline">Read our research</Link>
             </div>
           </div>
-        ))
-      }
-    </div>
-  </Container>
+
+          <aside class="focus-card" aria-label="PandaSecurity focus">
+            <div class="focus-card-header"><span></span><span></span><span></span><p>security-profile.md</p></div>
+            <dl>
+              <div><dt>Focus</dt><dd>Smart contract security</dd></div>
+              <div><dt>Stack</dt><dd>Solidity · EVM · Foundry</dd></div>
+              <div><dt>Systems</dt><dd>DeFi protocols and integrations</dd></div>
+              <div><dt>Approach</dt><dd>Manual-first, attack-driven</dd></div>
+              <div><dt>Delivery</dt><dd>Clear findings and verified fixes</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <ul class="trust-strip" aria-label="How we work">
+          <li><span>01</span> Manual-first reviews</li>
+          <li><span>02</span> Economic logic analysis</li>
+          <li><span>03</span> Audit-ready engineering</li>
+          <li><span>04</span> Worldwide engagements</li>
+        </ul>
+      </Container>
+    </section>
+
+    <section class="mission-section" aria-labelledby="mission-title">
+      <Container>
+        <div class="mission-grid">
+          <p class="section-label">Our purpose</p>
+          <div>
+            <h2 id="mission-title">Make protocol risk understandable before it becomes irreversible.</h2>
+            <div class="mission-copy">
+              <p>In Web3, a small implementation mistake can become a permanent financial event. Security therefore has to cover more than isolated lines of code.</p>
+              <p>We look at the complete system: how value moves, who holds authority, which external assumptions can change, and how multiple individually valid operations can combine into an exploit.</p>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="principles-section" aria-labelledby="principles-title">
+      <Container>
+        <div class="section-heading">
+          <p class="eyebrow">How we think</p>
+          <h2 id="principles-title">Security work should reduce uncertainty.</h2>
+        </div>
+        <div class="principles-grid">
+          {principles.map((principle) => (
+            <article>
+              <span>{principle.number}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <section class="capabilities-section" aria-labelledby="capabilities-title">
+      <Container>
+        <div class="capabilities-grid">
+          <div class="capabilities-intro">
+            <p class="eyebrow light">What we do</p>
+            <h2 id="capabilities-title">Engineering depth with an attacker’s perspective.</h2>
+            <p>Our work connects architecture, implementation, testing, and remediation instead of treating security as a last-minute checklist.</p>
+            <a href="/pricing/">Explore services and pricing <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="capabilities-list">
+            {capabilities.map((capability, index) => (
+              <article>
+                <span>0{index + 1}</span>
+                <div><h3>{capability.title}</h3><p>{capability.description}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="process-section" aria-labelledby="process-title">
+      <Container>
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">Engagement model</p><h2 id="process-title">A review process built around evidence.</h2></div>
+          <p>Every engagement starts with a defined scope and ends with actionable output. Complexity determines the depth and team coverage—not a generic checklist.</p>
+        </div>
+        <ol class="process-list">
+          {process.map((item, index) => (
+            <li><span>{String(index + 1).padStart(2, "0")}</span><h3>{item.step}</h3><p>{item.detail}</p></li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+
+    <section class="focus-section" aria-labelledby="focus-title">
+      <Container>
+        <div class="focus-layout">
+          <div>
+            <p class="eyebrow">Systems we review</p>
+            <h2 id="focus-title">Built for the difficult parts of DeFi.</h2>
+            <p>We focus on systems where accounting, permissions, external integrations, and economic behavior intersect.</p>
+          </div>
+          <ul>{focusAreas.map((area, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{area}</li>)}</ul>
+        </div>
+      </Container>
+    </section>
+
+    <section class="research-section">
+      <Container>
+        <div class="research-panel">
+          <div>
+            <p class="eyebrow light">Work in the open</p>
+            <h2>Research sharpens every engagement.</h2>
+            <p>Our security research covers real exploit patterns, protocol design failures, smart contract vulnerabilities, and practical engineering guidance for Web3 teams.</p>
+          </div>
+          <div class="research-links">
+            <a href="/blog/"><span>Security research</span><span aria-hidden="true">→</span></a>
+            <a href="https://github.com/coffiasd" target="_blank" rel="noopener noreferrer"><span>Open-source work</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  main { color: #111827; }
+  .hero-section { padding: 6rem 0 0; background: radial-gradient(circle at 85% 0%, #e8efff 0, transparent 32%), linear-gradient(180deg, #f8fafc 0, #fff 100%); border-bottom: 1px solid #e5e7eb; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 5rem; align-items: center; }
+  .eyebrow, .section-label { margin: 0 0 1rem; color: #3659b7; font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow.light { color: #80ff75; }
+  h1 { margin: 0; max-width: 850px; font-size: clamp(3rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.055em; }
+  .hero-description { max-width: 700px; margin: 1.6rem 0 0; color: #526071; font-size: 1.15rem; line-height: 1.75; }
+  .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+  .focus-card { overflow: hidden; border: 1px solid #26324a; border-radius: .8rem; background: #0b1120; box-shadow: 0 24px 60px rgba(15, 23, 42, .18); }
+  .focus-card-header { display: flex; align-items: center; gap: .4rem; padding: .85rem 1rem; border-bottom: 1px solid #26324a; background: #121b2e; }
+  .focus-card-header > span { width: .55rem; height: .55rem; border-radius: 50%; background: #40506c; }
+  .focus-card-header > span:first-child { background: #80ff75; }
+  .focus-card-header p { margin: 0 0 0 .35rem; color: #8390a5; font-family: ui-monospace, monospace; font-size: .72rem; }
+  .focus-card dl { margin: 0; padding: 1rem 1.35rem 1.35rem; }
+  .focus-card dl > div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid #222d43; }
+  .focus-card dl > div:last-child { border-bottom: 0; }
+  .focus-card dt { color: #7f8ca2; font-family: ui-monospace, monospace; font-size: .78rem; }
+  .focus-card dd { margin: 0; color: #edf2f7; font-size: .88rem; }
+  .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin: 5rem 0 0; padding: 1.5rem 0; border-top: 1px solid #dfe4eb; list-style: none; }
+  .trust-strip li { padding: .25rem 1.25rem; border-right: 1px solid #dfe4eb; color: #344054; font-size: .9rem; font-weight: 650; }
+  .trust-strip li:first-child { padding-left: 0; }
+  .trust-strip li:last-child { border-right: 0; }
+  .trust-strip span { margin-right: .6rem; color: #3659b7; font-size: .7rem; }
+  .mission-section, .principles-section, .process-section, .focus-section { padding: 6.5rem 0; }
+  .mission-grid { display: grid; grid-template-columns: .35fr 1.65fr; gap: 4rem; }
+  .mission-grid h2, .section-heading h2, .capabilities-intro h2, .focus-layout h2, .research-panel h2 { margin: 0; font-size: clamp(2.25rem, 4.5vw, 4.2rem); line-height: 1.06; letter-spacing: -.045em; }
+  .mission-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.25rem; }
+  .mission-copy p { margin: 0; color: #667085; font-size: 1.02rem; line-height: 1.75; }
+  .principles-section { background: #f8fafc; }
+  .section-heading { max-width: 850px; margin-bottom: 3rem; }
+  .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .principles-grid article { min-height: 310px; padding: 2rem; border: 1px solid #e2e7ee; border-radius: .8rem; background: #fff; }
+  .principles-grid article > span { color: #3659b7; font-size: .72rem; font-weight: 800; }
+  .principles-grid h3 { margin: 5rem 0 .8rem; font-size: 1.35rem; letter-spacing: -.02em; }
+  .principles-grid p { margin: 0; color: #667085; line-height: 1.7; }
+  .capabilities-section { padding: 6.5rem 0; background: #0b1120; color: #fff; }
+  .capabilities-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 6rem; }
+  .capabilities-intro > p:not(.eyebrow) { margin: 1.25rem 0 1.75rem; color: #9eabc0; line-height: 1.7; }
+  .capabilities-intro > a { color: #fff; font-weight: 700; text-decoration-color: #40506c; text-underline-offset: .3rem; }
+  .capabilities-intro > a:hover { color: #80ff75; }
+  .capabilities-list { border-top: 1px solid #26324a; }
+  .capabilities-list article { display: grid; grid-template-columns: 3rem 1fr; gap: 1.25rem; padding: 1.5rem 0; border-bottom: 1px solid #26324a; }
+  .capabilities-list article > span { color: #80ff75; font-size: .72rem; font-weight: 800; }
+  .capabilities-list h3 { margin: 0; font-size: 1.15rem; }
+  .capabilities-list p { margin: .45rem 0 0; color: #9eabc0; line-height: 1.65; }
+  .split-heading { display: grid; grid-template-columns: 1.15fr .85fr; gap: 5rem; max-width: none; align-items: end; }
+  .split-heading > p { margin: 0 0 .3rem; color: #667085; line-height: 1.7; }
+  .process-list { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; border-top: 1px solid #dfe4eb; list-style: none; }
+  .process-list li { padding: 1.75rem 1.5rem; border-right: 1px solid #dfe4eb; }
+  .process-list li:first-child { padding-left: 0; }
+  .process-list li:last-child { border-right: 0; }
+  .process-list span { color: #3659b7; font-size: .72rem; font-weight: 800; }
+  .process-list h3 { margin: 2rem 0 .65rem; font-size: 1.2rem; }
+  .process-list p { margin: 0; color: #667085; line-height: 1.65; }
+  .focus-section { background: #f8fafc; }
+  .focus-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 6rem; }
+  .focus-layout > div > p:last-child { max-width: 550px; margin: 1.25rem 0 0; color: #667085; line-height: 1.7; }
+  .focus-layout ul { margin: 0; padding: 0; border-top: 1px solid #dfe4eb; list-style: none; }
+  .focus-layout li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #dfe4eb; color: #344054; font-weight: 650; }
+  .focus-layout li span { color: #3659b7; font-size: .72rem; }
+  .research-section { padding: 6.5rem 0 0; }
+  .research-panel { display: grid; grid-template-columns: 1.2fr .8fr; gap: 5rem; align-items: end; padding: 3.5rem; border-radius: 1rem; background: linear-gradient(135deg, #111827, #1b3267); color: #fff; }
+  .research-panel > div:first-child > p:last-child { max-width: 700px; margin: 1.25rem 0 0; color: #c1cada; line-height: 1.7; }
+  .research-links { display: grid; border-top: 1px solid #40506c; }
+  .research-links a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid #40506c; color: #fff; font-weight: 700; text-decoration: none; }
+  .research-links a:hover { color: #80ff75; }
+  @media (max-width: 900px) {
+    .hero-grid, .mission-grid, .capabilities-grid, .focus-layout, .research-panel { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-section { padding-top: 4.5rem; }
+    .focus-card { max-width: 620px; }
+    .trust-strip { grid-template-columns: repeat(2, 1fr); }
+    .trust-strip li:nth-child(2) { border-right: 0; }
+    .trust-strip li:nth-child(n+3) { margin-top: 1rem; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .principles-grid article { min-height: auto; }
+    .principles-grid h3 { margin-top: 2.5rem; }
+    .split-heading { grid-template-columns: 1fr; gap: 1.5rem; }
+    .process-list { grid-template-columns: repeat(2, 1fr); }
+    .process-list li:nth-child(2) { border-right: 0; }
+    .process-list li:nth-child(n+3) { border-top: 1px solid #dfe4eb; }
+  }
+  @media (max-width: 560px) {
+    h1 { font-size: 3rem; }
+    .mission-section, .principles-section, .capabilities-section, .process-section, .focus-section { padding: 4.5rem 0; }
+    .hero-actions > :global(a) { width: 100%; }
+    .trust-strip, .mission-copy, .process-list { grid-template-columns: 1fr; }
+    .trust-strip li { padding: .7rem 0; border-right: 0; border-bottom: 1px solid #dfe4eb; }
+    .trust-strip li:nth-child(n+3) { margin-top: 0; }
+    .process-list li, .process-list li:first-child { padding: 1.5rem 0; border-right: 0; border-top: 1px solid #dfe4eb; }
+    .research-section { padding-top: 4.5rem; }
+    .research-panel { padding: 2rem 1.5rem; }
+  }
+</style>

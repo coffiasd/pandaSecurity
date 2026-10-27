@@ -3,81 +3,466 @@ import Container from "@/components/container.astro";
 import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
 
 const menuitems = [
-  {
-    title: "About",
-    path: "/about/",
-  },
-  {
-    title: "Blog",
-    path: "/blog/",
-  },
-  {
-    title: "Pricing",
-    path: "/pricing/",
-  },
-  {
-    title: "Contact",
-    path: "/contact/",
-  },
+  { title: "About", path: "/about/" },
+  { title: "Security Research", path: "/blog/" },
+  { title: "Pricing", path: "/pricing/" },
 ];
+
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) =>
+  path === "/" ? currentPath === path : currentPath.startsWith(path);
 ---
 
-<Container>
-  <header class="flex flex-col lg:flex-row justify-between items-center my-5">
-    <Astronav>
-      <div class="flex w-full lg:w-auto items-center justify-between">
-        <a
-          href="/"
-          class="group flex items-center gap-2 text-lg"
-          aria-label="PandaSecurity home"
-        >
-          <img
-            src="/panda-brand-icon.png"
-            alt=""
-            width="36"
-            height="36"
-            class="h-9 w-9 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
-            decoding="async"
-          />
-          <span><span class="font-bold text-slate-800">Panda</span><span
-              class="text-slate-500">Security</span
-            ></span
-          >
-        </a>
-        <div class="block lg:hidden">
-          <MenuIcon class="w-4 h-4 text-gray-800">
-            <svg fill="currentColor" class="w-4 h-4 text-gray-800" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path class="astronav-close-icon astronav-toggle hidden" fill-rule="evenodd" clip-rule="evenodd" d="M18.278 16.864a1 1 0 01-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 01-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 011.414-1.414l4.829 4.828 4.828-4.828a1 1 0 111.414 1.414l-4.828 4.829 4.828 4.828z"></path>
-              <path class="astronav-open-icon astronav-toggle" fill-rule="evenodd" d="M4 5h16a1 1 0 010 2H4a1 1 0 110-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2zm0 6h16a1 1 0 010 2H4a1 1 0 010-2z"></path>
-            </svg>
-          </MenuIcon>
-        </div>
-      </div>
-      <MenuItems class="hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0 lg:items-center">
-        <ul class="flex flex-col lg:flex-row lg:gap-3">
-          {
-            menuitems.map((item, index) => (
-              <>
+<div class="site-header-wrap">
+  <Container>
+    <header class="site-header">
+      <Astronav class="nav-root">
+        <div class="nav-bar">
+          <a href="/" class="brand" aria-label="PandaSecurity home">
+            <span class="brand-mark">
+              <img
+                src="/panda-brand-icon.png"
+                alt=""
+                width="40"
+                height="40"
+                decoding="async"
+              />
+            </span>
+            <span class="brand-copy">
+              <span class="brand-name"><strong>Panda</strong>Security</span>
+              <span class="brand-descriptor">
+                <i aria-hidden="true"></i>
+                Smart contract security
+              </span>
+            </span>
+          </a>
 
-                {!item.children && (
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            {
+              menuitems.map((item) => (
+                <a
+                  href={item.path}
+                  class:list={["nav-link", isActive(item.path) && "active"]}
+                  aria-current={isActive(item.path) ? "page" : undefined}
+                >
+                  {item.title}
+                </a>
+              ))
+            }
+          </nav>
+
+          <div class="desktop-action">
+            <a
+              href="/contact/"
+              class:list={["contact-button", isActive("/contact/") && "active"]}
+              aria-current={isActive("/contact/") ? "page" : undefined}
+            >
+              Discuss a project
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="mobile-toggle">
+            <MenuIcon class="menu-trigger">
+              <span class="menu-label">Menu</span>
+              <span class="menu-symbol" aria-hidden="true">
+                <svg class="astronav-open-icon astronav-toggle" viewBox="0 0 24 24">
+                  <path d="M5 7h14M5 12h14M5 17h14"></path>
+                </svg>
+                <svg class="astronav-close-icon astronav-toggle hidden" viewBox="0 0 24 24">
+                  <path d="m6 6 12 12M18 6 6 18"></path>
+                </svg>
+              </span>
+            </MenuIcon>
+          </div>
+        </div>
+
+        <MenuItems class="mobile-menu hidden">
+          <div class="mobile-menu-inner">
+            <p>Navigate</p>
+            <ul>
+              {
+                menuitems.map((item, index) => (
                   <li>
                     <a
                       href={item.path}
-                      class="flex lg:px-3 py-2 items-center text-gray-600 hover:text-gray-900">
-                      <span> {item.title}</span>
-                      {item.badge && (
-                        <span class="ml-1 px-2 py-0.5 text-[10px] animate-pulse font-semibold uppercase text-white bg-indigo-600 rounded-full">
-                          New
-                        </span>
-                      )}
+                      class:list={[isActive(item.path) && "active"]}
+                      aria-current={isActive(item.path) ? "page" : undefined}
+                    >
+                      <span>0{index + 1}</span>
+                      {item.title}
+                      <svg viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M4 10h11M11 6l4 4-4 4"></path>
+                      </svg>
                     </a>
                   </li>
-                )}
-              </>
-            ))
-          }
-        </ul>
-      </MenuItems>
-    </Astronav>
-  </header>
-</Container>
+                ))
+              }
+            </ul>
+            <a href="/contact/" class="mobile-contact">
+              <span>
+                <small>Have a protocol to review?</small>
+                Discuss your project
+              </span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </a>
+          </div>
+        </MenuItems>
+      </Astronav>
+    </header>
+  </Container>
+</div>
+
+<style>
+  .site-header-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .site-header {
+    min-height: 76px;
+  }
+
+  .nav-root,
+  .nav-bar {
+    width: 100%;
+  }
+
+  .nav-bar {
+    min-height: 76px;
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) auto minmax(260px, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .brand {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #0f172a;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #dfe4eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .brand:hover .brand-mark {
+    transform: translateY(-1px);
+    border-color: #b7f99b;
+  }
+
+  .brand-mark img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #657083;
+  }
+
+  .brand-name strong {
+    color: #111827;
+    font-weight: 750;
+  }
+
+  .brand-descriptor {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #778196;
+    font-size: 0.64rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .brand-descriptor i {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #70ef65;
+    box-shadow: 0 0 0 3px rgba(112, 239, 101, 0.15);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.28rem;
+    border: 1px solid #e4e7ec;
+    border-radius: 11px;
+    background: #f8fafc;
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    color: #5c6575;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  }
+
+  .nav-link:hover {
+    color: #101827;
+  }
+
+  .nav-link.active {
+    color: #111827;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.09);
+  }
+
+  .desktop-action {
+    justify-self: end;
+  }
+
+  .contact-button {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid #0d1525;
+    border-radius: 10px;
+    background: #0b1220;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  }
+
+  .contact-button:hover {
+    transform: translateY(-1px);
+    background: #182234;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
+  }
+
+  .contact-button.active {
+    border-color: #70ef65;
+    box-shadow: 0 0 0 3px rgba(112, 239, 101, 0.16);
+  }
+
+  .contact-button svg,
+  .mobile-contact svg,
+  .mobile-menu li svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-toggle,
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .site-header,
+    .nav-bar {
+      min-height: 70px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .desktop-nav,
+    .desktop-action {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: block;
+    }
+
+    .menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.45rem 0.45rem 0.7rem;
+      border: 1px solid #dde2e9;
+      border-radius: 9px;
+      background: #fff;
+      color: #263043;
+      cursor: pointer;
+    }
+
+    .menu-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .menu-symbol {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: #0b1220;
+      color: #fff;
+    }
+
+    .menu-symbol svg {
+      width: 17px;
+      height: 17px;
+      grid-area: 1 / 1;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+
+    .mobile-menu:not(.hidden) {
+      display: block;
+    }
+
+    .mobile-menu-inner {
+      padding: 1.25rem 0 1.4rem;
+      border-top: 1px solid #edf0f4;
+    }
+
+    .mobile-menu-inner > p {
+      margin: 0 0 0.55rem;
+      color: #8791a3;
+      font-size: 0.67rem;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .mobile-menu ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mobile-menu li a {
+      display: grid;
+      grid-template-columns: 2.2rem 1fr auto;
+      align-items: center;
+      min-height: 54px;
+      border-bottom: 1px solid #e8ebf0;
+      color: #20293a;
+      font-size: 1rem;
+      font-weight: 630;
+      text-decoration: none;
+    }
+
+    .mobile-menu li a > span {
+      color: #9099a8;
+      font-size: 0.68rem;
+      font-weight: 750;
+    }
+
+    .mobile-menu li a.active,
+    .mobile-menu li a.active > span {
+      color: #225623;
+    }
+
+    .mobile-contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.15rem;
+      padding: 0.95rem 1rem;
+      border-radius: 10px;
+      background: #0b1220;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .mobile-contact span {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .mobile-contact small {
+      color: #9ea8ba;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+
+    .brand-mark img {
+      width: 31px;
+      height: 31px;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+    }
+
+    .brand-descriptor {
+      display: none;
+    }
+
+    .menu-label {
+      display: none;
+    }
+
+    .menu-trigger {
+      padding: 0.35rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-mark,
+    .contact-button {
+      transition: none;
+    }
+  }
+</style>

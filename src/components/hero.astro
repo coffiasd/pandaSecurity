@@ -1,6 +1,4 @@
 ---
-import { Picture } from "astro:assets";
-import heroImage2 from "@/assets/default.jpeg";
 import Link from "@/components/ui/link.astro";
 import { Icon } from "astro-icon/components";
 ---
@@ -8,17 +6,51 @@ import { Icon } from "astro-icon/components";
 <main
   class="grid lg:grid-cols-2 gap-12 items-center pt-16 pb-16 md:pt-20 md:pb-32">
 
-  <!-- Hero Image -->
-  <div class="hidden md:block w-full max-w-xl lg:order-2">
-    <Picture
-      src={heroImage2}
-      alt="Web3 security"
-      widths={[400, 600, 800]}
-      sizes="(max-width: 800px) 100vw, 600px"
-      loading="eager"
-      format="avif"
-      class="w-full rounded-xl shadow-2xl object-cover"
-    />
+  <!-- Audit workflow visual -->
+  <div class="hidden md:block w-full max-w-xl lg:order-2" aria-label="PandaSecurity smart contract review workflow">
+    <div class="audit-visual">
+      <div class="audit-toolbar">
+        <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="file-name">VaultRouter.sol</span>
+        <span class="review-status"><i aria-hidden="true"></i> review complete</span>
+      </div>
+
+      <div class="audit-body">
+        <div class="code-panel" aria-hidden="true">
+          <div class="code-heading"><span>CONTRACT REVIEW</span><span>Solidity · EVM</span></div>
+          <ol class="code-lines">
+            <li><code><b>function</b> withdraw(uint256 assets)</code></li>
+            <li><code>&nbsp;&nbsp;<b>external</b> nonReentrant returns (uint256)</code></li>
+            <li><code>{`{`}</code></li>
+            <li><code>&nbsp;&nbsp;uint256 shares = previewWithdraw(assets);</code></li>
+            <li class="reviewed"><code>&nbsp;&nbsp;_burn(msg.sender, shares);</code><em>✓ CEI</em></li>
+            <li><code>&nbsp;&nbsp;asset.safeTransfer(msg.sender, assets);</code></li>
+            <li><code>{`}`}</code></li>
+          </ol>
+          <div class="invariant-card">
+            <div class="invariant-icon">
+              <svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"></path></svg>
+            </div>
+            <div><span>Invariant validated</span><strong>totalAssets ≥ totalSupply</strong></div>
+          </div>
+        </div>
+
+        <aside class="review-panel">
+          <span class="panel-label">REVIEW FLOW</span>
+          <ol>
+            <li class="done"><span>01</span><div><strong>Threat model</strong><small>Assets & trust boundaries</small></div></li>
+            <li class="done"><span>02</span><div><strong>Manual review</strong><small>Logic & integrations</small></div></li>
+            <li class="done"><span>03</span><div><strong>Invariant tests</strong><small>Critical state transitions</small></div></li>
+            <li class="verified"><span>04</span><div><strong>Fix verification</strong><small>Remediation confirmed</small></div></li>
+          </ol>
+          <div class="confidence">
+            <span>DELIVERY</span>
+            <strong>Actionable findings</strong>
+            <small>Clear impact · Reproduction · Fix</small>
+          </div>
+        </aside>
+      </div>
+    </div>
   </div>
 
 
@@ -72,3 +104,284 @@ import { Icon } from "astro-icon/components";
   </div>
 
 </main>
+
+<style>
+  .audit-visual {
+    overflow: hidden;
+    border: 1px solid #263249;
+    border-radius: 14px;
+    background: #0b1220;
+    color: #e7ebf2;
+    box-shadow: 0 28px 60px rgba(15, 23, 42, 0.2);
+  }
+
+  .audit-toolbar {
+    min-height: 52px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    border-bottom: 1px solid #263249;
+    background: #111a2d;
+  }
+
+  .window-controls {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .window-controls span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #3d4960;
+  }
+
+  .window-controls span:first-child {
+    background: #70ef65;
+  }
+
+  .file-name {
+    color: #aeb7c7;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.68rem;
+  }
+
+  .review-status {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #9da7b9;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .review-status i {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #70ef65;
+    box-shadow: 0 0 0 3px rgba(112, 239, 101, 0.12);
+  }
+
+  .audit-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(165px, 0.8fr);
+    min-height: 330px;
+  }
+
+  .code-panel {
+    padding: 1.2rem 1.1rem;
+    border-right: 1px solid #263249;
+  }
+
+  .code-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #7f8aa0;
+    font-size: 0.56rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+  }
+
+  .code-lines {
+    margin: 1.1rem 0 1.25rem;
+    padding: 0;
+    list-style-position: inside;
+    color: #536078;
+    font: 0.66rem/2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .code-lines li {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .code-lines code {
+    color: #c7cfdb;
+  }
+
+  .code-lines b {
+    color: #8bc9ff;
+    font-weight: 500;
+  }
+
+  .code-lines .reviewed {
+    margin-left: -0.45rem;
+    padding: 0 0.45rem;
+    border-left: 2px solid #70ef65;
+    border-radius: 3px;
+    background: rgba(112, 239, 101, 0.06);
+  }
+
+  .code-lines em {
+    position: absolute;
+    right: 0.35rem;
+    color: #70ef65;
+    font-size: 0.54rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .invariant-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem;
+    border: 1px solid #28364c;
+    border-radius: 9px;
+    background: #101a2b;
+  }
+
+  .invariant-icon {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(112, 239, 101, 0.12);
+    color: #70ef65;
+  }
+
+  .invariant-icon svg {
+    width: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .invariant-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .invariant-card span,
+  .confidence > span {
+    color: #8290a5;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .invariant-card strong {
+    color: #dde3ec;
+    font: 0.64rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .review-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem 1rem;
+    background: #0d1525;
+  }
+
+  .panel-label {
+    color: #7f8aa0;
+    font-size: 0.56rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+  }
+
+  .review-panel ol {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review-panel li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.65rem 1fr;
+    gap: 0.55rem;
+    padding-bottom: 0.95rem;
+  }
+
+  .review-panel li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.55rem;
+    bottom: 0.15rem;
+    left: 0.78rem;
+    width: 1px;
+    background: #2c394f;
+  }
+
+  .review-panel li > span {
+    width: 1.55rem;
+    height: 1.55rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid #344158;
+    border-radius: 6px;
+    color: #8d98aa;
+    font-size: 0.52rem;
+    font-weight: 750;
+  }
+
+  .review-panel li.done > span,
+  .review-panel li.verified > span {
+    border-color: rgba(112, 239, 101, 0.3);
+    background: rgba(112, 239, 101, 0.09);
+    color: #70ef65;
+  }
+
+  .review-panel li div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .review-panel li strong {
+    color: #dbe1ea;
+    font-size: 0.67rem;
+    font-weight: 650;
+  }
+
+  .review-panel li small {
+    color: #7e899c;
+    font-size: 0.54rem;
+    white-space: nowrap;
+  }
+
+  .confidence {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid #263249;
+  }
+
+  .confidence strong {
+    color: #fff;
+    font-size: 0.7rem;
+  }
+
+  .confidence small {
+    color: #7e899c;
+    font-size: 0.54rem;
+  }
+
+  @media (max-width: 1100px) {
+    .audit-body {
+      grid-template-columns: 1fr;
+    }
+
+    .review-panel {
+      display: none;
+    }
+
+    .code-panel {
+      border-right: 0;
+    }
+  }
+</style>
