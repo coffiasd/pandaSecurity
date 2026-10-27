@@ -122,4 +122,104 @@ const articleJsonLd = {
       >
     </div>
   </Container>
+
+  <a
+    href="/contact/"
+    class="floating-contact"
+    aria-label="Contact PandaSecurity about a smart contract audit"
+  >
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>Need an audit? <strong>Contact us</strong></span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
 </Layout>
+
+<style>
+  .floating-contact {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2.25rem);
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: #111827;
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 14px 35px rgba(15, 23, 42, 0.25);
+    transition: transform 180ms ease, background-color 180ms ease,
+      box-shadow 180ms ease, opacity 180ms ease;
+  }
+
+  .floating-contact.is-hidden {
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+  }
+
+  .floating-contact:hover {
+    transform: translateY(-2px);
+    background: #1f2937;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.32);
+  }
+
+  .floating-contact:focus-visible {
+    outline: 3px solid #80ff75;
+    outline-offset: 3px;
+  }
+
+  .status-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #80ff75;
+    box-shadow: 0 0 0 4px rgba(128, 255, 117, 0.14);
+  }
+
+  .arrow {
+    color: #80ff75;
+    font-size: 1.05rem;
+    transition: transform 180ms ease;
+  }
+
+  .floating-contact:hover .arrow {
+    transform: translateX(2px);
+  }
+
+  @media (max-width: 560px) {
+    .floating-contact {
+      right: 1rem;
+      bottom: max(0.9rem, env(safe-area-inset-bottom));
+      width: calc(100% - 2rem);
+      justify-content: center;
+      padding: 0.95rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-contact,
+    .arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const contactButton = document.querySelector(".floating-contact");
+  const siteFooter = document.querySelector(".site-footer");
+
+  if (contactButton && siteFooter) {
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => contactButton.classList.toggle("is-hidden", entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+
+    footerObserver.observe(siteFooter);
+  }
+</script>

@@ -19,7 +19,7 @@ export const SITE = {
   twitterHandle: "@pandaSecurity",
 };
 
-// Social links shown in the navbar and used for SEO (schema.org sameAs).
+// Social links shown in the footer and used for SEO (schema.org sameAs).
 // TODO: replace the "#" placeholders with your real URLs.
 export const SOCIALS = {
   twitter: "https://x.com/coffiasse", // e.g. https://twitter.com/PandaSecurity  (or https://x.com/PandaSecurity)
