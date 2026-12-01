@@ -6,7 +6,7 @@ image: {
     src: "https://picsum.photos/id/1084/1200/630.jpg",
     alt: "Diagram of the POTS Money incident: a privileged governance account mints 1 billion IBS and sells it into the PancakeSwap pool, taking the USDT collateral side"
 }
-publishDate: "2026-12-01 12:04"
+publishDate: "2026-12-01 00:00"
 category: "Web3 Security"
 author: "PandaSecurity Team"
 tags: [
