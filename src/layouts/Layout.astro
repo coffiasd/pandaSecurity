@@ -11,6 +11,7 @@ import Analytics from '@vercel/analytics/astro'
 export interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
   image?: string;
   noindex?: boolean;
   ogType?: "website" | "article";
@@ -20,6 +21,7 @@ export interface Props {
 const {
   title,
   description = SITE.description,
+  keywords = "smart contract audit, smart contract security, DeFi audit, blockchain security, Solidity audit, EVM security, security research, Web3 audit, PandaSecurity",
   image = "/opengraph.jpg",
   noindex = false,
   ogType = "website",
@@ -123,8 +125,7 @@ const jsonLd = structuredData
           { name: "author", content: SITE.name },
           {
             name: "keywords",
-            content:
-              "smart contract audit, smart contract security, DeFi audit, blockchain security, Solidity audit, EVM security, security research, Web3 audit, PandaSecurity",
+            content: keywords,
           },
           { name: "theme-color", content: "#000000" },
         ],

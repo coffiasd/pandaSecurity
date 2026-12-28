@@ -1,0 +1,1218 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/container.astro";
+import FreeAuditForm from "@/components/freeauditform.astro";
+
+const checks = [
+  {
+    title: "Reentrancy & unsafe external calls",
+    description:
+      "Cross-function state changes, unchecked call return values, and callback paths that can drain funds.",
+  },
+  {
+    title: "Access control & privileged roles",
+    description:
+      "Missing modifiers, unguarded initializers, exposed admin functions, and ownership mistakes.",
+  },
+  {
+    title: "Upgradeability & proxy risks",
+    description:
+      "Storage layout collisions, risky delegatecall targets, and unsafe initialization patterns.",
+  },
+  {
+    title: "Oracle & price dependencies",
+    description:
+      "Spot-price assumptions, stale feeds, and manipulation windows that affect protocol accounting.",
+  },
+  {
+    title: "Accounting & token logic",
+    description:
+      "Share inflation, rounding direction, fee-on-transfer assumptions, and broken invariants.",
+  },
+  {
+    title: "Denial of service & griefing",
+    description:
+      "Unbounded loops, pull-payment failures, and forced-revert paths that can lock user funds.",
+  },
+];
+
+const steps = [
+  {
+    title: "Submit your GitHub repository URL",
+    description:
+      "Paste a public repo link in the form. That’s the only technical input required—no deployment, wallet connection, or signup.",
+  },
+  {
+    title: "Static analysis + AI review",
+    description:
+      "Our free Solidity vulnerability scanner parses the codebase with static rules, then applies AI-assisted review to prioritize suspicious flows and logic risks.",
+  },
+  {
+    title: "Receive your vulnerability report",
+    description:
+      "We email a severity-ranked summary with affected locations and practical next steps so you know what to fix first.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Is the smart contract audit really free?",
+    answer:
+      "Yes. The free smart contract security scan is free to request, and there is no signup or wallet connection. You only pay if you later choose a full manual audit or development engagement.",
+  },
+  {
+    question: "What do I need to submit?",
+    answer:
+      "A public GitHub repository URL, your name, and an email address so we can send the report. If your code is private or you only have a deployed contract address, contact us and we’ll arrange a manual review.",
+  },
+  {
+    question: "Which contracts does the free EVM contract scanner support?",
+    answer:
+      "The free scan focuses on Solidity contracts on Ethereum and other EVM-compatible chains. It works best when the repository contains clear Solidity sources and build configuration.",
+  },
+  {
+    question: "Is this a free smart contract checker or a full audit?",
+    answer:
+      "The free smart contract audit tool is an automated first pass that looks for common vulnerability patterns. A full manual audit adds business-logic analysis, economic review, exploit testing, and remediation verification.",
+  },
+  {
+    question: "How is the scan powered?",
+    answer:
+      "The scan combines static analysis with AI-assisted review. Think of it as an AI powered smart contract scanner that is free to use as a starting point before deeper manual work.",
+  },
+  {
+    question:
+      "Do you offer a free smart contract audit for GitHub organizations with many repos?",
+    answer:
+      "Start with the repository that holds the most value or the most complex logic. If you have a larger codebase, share it through the contact form and we’ll help prioritize scope.",
+  },
+];
+
+const pageUrl = "https://www.panda-security.xyz/free-smart-contract-scan/";
+const pageTitle = "Free Smart Contract Audit & Vulnerability Scanner";
+const pageDescription =
+  "Free smart contract audit scan for GitHub repos. Get a vulnerability report powered by static analysis + AI. No signup. Not a full manual audit.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: pageTitle,
+      description: pageDescription,
+      url: pageUrl,
+      isPartOf: {
+        "@type": "WebSite",
+        name: "PandaSecurity",
+        url: "https://www.panda-security.xyz/",
+      },
+      about: {
+        "@type": "Service",
+        name: "Free Smart Contract Security Scan",
+        serviceType: "Free smart contract audit scan",
+        provider: {
+          "@type": "Organization",
+          name: "PandaSecurity",
+          url: "https://www.panda-security.xyz/",
+        },
+        areaServed: "Worldwide",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          description:
+            "Free automated smart contract vulnerability scan for GitHub repositories.",
+        },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.panda-security.xyz/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Free Smart Contract Scan",
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords="free smart contract audit, free smart contract scan, smart contract vulnerability scanner, free smart contract audit tool, free solidity audit, smart contract security scanner, free smart contract checker, AI smart contract audit free, free smart contract security scan, free solidity vulnerability scanner, online smart contract vulnerability scanner, free smart contract audit for GitHub, free pre-audit smart contract check, free EVM contract scanner, free smart contract scan no signup, AI powered smart contract scanner free, free smart contract risk scanner"
+  structuredData={structuredData}
+>
+  <main class="scan-page">
+    <section class="hero-section">
+      <Container>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Free smart contract security scan</p>
+            <h1>Free Smart Contract Security Scan</h1>
+            <p class="hero-description">
+              Run a <strong>free smart contract audit scan</strong> on your
+              Solidity repository. Paste your GitHub URL and our
+              <strong>smart contract vulnerability scanner</strong> uses static
+              analysis plus AI to surface high-risk issues before they reach
+              mainnet.
+            </p>
+            <ul class="hero-points">
+              <li>Free smart contract scan, no signup required</li>
+              <li>Built for Solidity and EVM contracts</li>
+              <li>
+                Static analysis + AI review, from the team behind PandaSecurity
+                manual audits
+              </li>
+            </ul>
+            <div class="hero-links">
+              <a href="#what-we-check" class="text-link">
+                See what the scanner checks <span aria-hidden="true">↓</span>
+              </a>
+              <a href="/pricing/" class="text-link">
+                Full manual audit pricing <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="scan-card" id="scan">
+            <div class="scan-card-head">
+              <div>
+                <p class="card-eyebrow">Start your free audit scan</p>
+                <h2>Get your repository scanned</h2>
+              </div>
+              <span class="free-pill">100% free</span>
+            </div>
+            <p class="card-lead">
+              Tell us where to look. We’ll send your vulnerability report to
+              your email.
+            </p>
+            <FreeAuditForm />
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section
+      id="what-we-check"
+      class="checks-section"
+      aria-labelledby="checks-title"
+    >
+      <Container>
+        <div class="section-heading">
+          <p class="eyebrow">What the scan looks for</p>
+          <h2 id="checks-title">
+            A fast first pass from our smart contract vulnerability scanner
+          </h2>
+          <p>
+            The free smart contract risk scanner checks common Solidity and EVM
+            failure modes, ranks them by severity, and points to the files and
+            functions that deserve a closer look.
+          </p>
+        </div>
+        <div class="checks-grid">
+          {
+            checks.map((check, index) => (
+              <article class="check-card">
+                <span class="check-number">0{index + 1}</span>
+                <h3>{check.title}</h3>
+                <p>{check.description}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="checks-note">
+          Use it as a free pre-audit smart contract check, or a quick sanity
+          check before your next commit.
+        </p>
+      </Container>
+    </section>
+
+    <section class="how-section" aria-labelledby="how-title">
+      <Container>
+        <div class="how-grid">
+          <div class="how-copy">
+            <p class="eyebrow light">How the free Solidity audit works</p>
+            <h2 id="how-title">From GitHub URL to actionable findings</h2>
+            <p class="how-lead">
+              This online smart contract vulnerability scanner is built to
+              remove friction: no wallet connection, no deployment, and no
+              lengthy onboarding.
+            </p>
+            <ol class="steps-list">
+              {
+                steps.map((step, index) => (
+                  <li>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.description}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <a href="#scan" class="light-link">
+              Start free audit scan <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+
+          <aside class="report-preview" aria-label="Illustrative scan report preview">
+            <div class="report-bar">
+              <span></span><span></span><span></span>
+              <p>scan-report.md</p>
+            </div>
+            <div class="report-body">
+              <p class="report-meta">ILLUSTRATIVE OUTPUT · SOLIDITY · EVM</p>
+              <ul>
+                <li class="high">
+                  <span>HIGH</span>
+                  <div>
+                    <strong>Unchecked external call</strong>
+                    <small>Vault.sol · withdraw()</small>
+                  </div>
+                </li>
+                <li class="medium">
+                  <span>MEDIUM</span>
+                  <div>
+                    <strong>Owner can pause transfers</strong>
+                    <small>Token.sol · setPaused()</small>
+                  </div>
+                </li>
+                <li class="low">
+                  <span>LOW</span>
+                  <div>
+                    <strong>Missing zero-address check</strong>
+                    <small>Vault.sol · setTreasury()</small>
+                  </div>
+                </li>
+              </ul>
+              <div class="report-footer">
+                <span>Severity-ranked</span>
+                <span>File + function context</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </Container>
+    </section>
+
+    <section class="compare-section" aria-labelledby="compare-title">
+      <Container>
+        <div class="section-heading">
+          <p class="eyebrow">Know the limits</p>
+          <h2 id="compare-title">
+            Free scan today. Full manual audit before value is at risk.
+          </h2>
+          <p>
+            Automated tooling catches known patterns quickly, but it cannot
+            replace line-by-line review of business logic, economic incentives,
+            and protocol-specific attack paths.
+          </p>
+        </div>
+        <div class="compare-grid">
+          <article class="compare-card">
+            <p class="card-eyebrow">Included for free</p>
+            <h3>Free smart contract scan</h3>
+            <ul>
+              <li>
+                Automated checks for common Solidity and EVM vulnerability
+                patterns
+              </li>
+              <li>
+                Severity-ranked findings with file and function context
+              </li>
+              <li>Fast first pass for public GitHub repositories</li>
+              <li>
+                Useful before testnet, during development, or before scoping a
+                paid audit
+              </li>
+            </ul>
+            <a href="#scan" class="compare-link">
+              Start your free scan <span aria-hidden="true">↑</span>
+            </a>
+          </article>
+          <article class="compare-card manual">
+            <p class="card-eyebrow">Recommended before mainnet</p>
+            <h3>Full manual smart contract audit</h3>
+            <ul>
+              <li>
+                Manual line-by-line review of contracts, integrations, and
+                privileged roles
+              </li>
+              <li>
+                Protocol-specific threat model, accounting, and economic
+                invariant analysis
+              </li>
+              <li>
+                Exploit-path reasoning and proof-of-concept validation for
+                major findings
+              </li>
+              <li>Remediation review and a final security report</li>
+            </ul>
+            <div class="compare-actions">
+              <a href="/pricing/" class="compare-link">
+                View audit pricing <span aria-hidden="true">→</span>
+              </a>
+              <a href="/contact/" class="compare-link">
+                Talk to an auditor <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="compare-note">
+          The free smart contract audit tool is a pre-audit check, not a
+          replacement for a full manual audit.
+        </p>
+      </Container>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-title">
+      <Container>
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Free smart contract audit questions, answered</h2>
+            <p>
+              Need a manual review, a contract address check, or a private
+              repository scan? <a href="/contact/">Send us the details</a> and
+              we’ll confirm the right scope.
+            </p>
+          </div>
+          <div class="faq-list">
+            {
+              faqs.map((faq, index) => (
+                <details open={index === 0}>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="resources-section" aria-label="Pre-audit reading">
+      <Container>
+        <div class="resources-row">
+          <p>Free pre-audit reading</p>
+          <div class="resource-links">
+            <a href="/blog/smart-contract-security-checklist/">
+              Smart contract security checklist <span aria-hidden="true">→</span>
+            </a>
+            <a href="/blog/when-should-you-audit/">
+              When should you audit? <span aria-hidden="true">→</span>
+            </a>
+            <a href="/blog/audit-pricing-guide/">
+              Smart contract audit pricing guide <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section class="cta-section">
+      <Container>
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow light">Start with a free smart contract scan</p>
+            <h2>Find the obvious issues before you pay for the hidden ones.</h2>
+            <p>
+              Submit your GitHub URL and get a free vulnerability report from
+              our smart contract scanner. Need a full manual audit? We’ll scope
+              it after the scan.
+            </p>
+          </div>
+          <a href="#scan" class="cta-button">
+            Run Free Scan <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </Container>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  .scan-page {
+    color: #111827;
+  }
+
+  .hero-section {
+    padding: 5.5rem 0 5rem;
+    background:
+      radial-gradient(circle at 82% 0%, #e8efff 0, transparent 34%),
+      linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 4.5rem;
+    align-items: start;
+  }
+
+  .hero-copy {
+    padding-top: 1rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    color: #3659b7;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow.light {
+    color: #80ff75;
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 760px;
+    font-size: clamp(3rem, 5.6vw, 4.9rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+  }
+
+  .hero-description {
+    max-width: 660px;
+    margin: 1.6rem 0 0;
+    color: #526071;
+    font-size: 1.14rem;
+    line-height: 1.75;
+  }
+
+  .hero-description strong {
+    color: #1f2937;
+    font-weight: 700;
+  }
+
+  .hero-points {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #344054;
+    font-size: 0.95rem;
+  }
+
+  .hero-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    line-height: 1.45;
+  }
+
+  .hero-points li::before {
+    content: "✓";
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.05rem;
+    border-radius: 50%;
+    background: #e8efff;
+    color: #284ca8;
+    font-size: 0.68rem;
+    font-weight: 900;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .text-link {
+    color: #111827;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .text-link:hover {
+    color: #3659b7;
+  }
+
+  .scan-card {
+    padding: 1.75rem;
+    border: 1px solid #d9e0eb;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.13);
+    scroll-margin-top: 6rem;
+  }
+
+  .scan-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .card-eyebrow {
+    margin: 0 0 0.45rem;
+    color: #3659b7;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .scan-card h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .free-pill {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    background: #e8f8e6;
+    color: #1f6b25;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .card-lead {
+    margin: 0 0 1.25rem;
+    color: #667085;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .checks-section,
+  .compare-section,
+  .faq-section {
+    padding: 6rem 0;
+  }
+
+  .section-heading {
+    max-width: 780px;
+    margin-bottom: 2.75rem;
+  }
+
+  .section-heading h2,
+  .how-copy h2,
+  .faq-intro h2,
+  .cta-panel h2 {
+    margin: 0;
+    font-size: clamp(2.1rem, 4vw, 3.35rem);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+  }
+
+  .section-heading > p:last-child {
+    margin: 1rem 0 0;
+    color: #667085;
+    font-size: 1.04rem;
+    line-height: 1.72;
+  }
+
+  .checks-section {
+    background: #fff;
+  }
+
+  .checks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .check-card {
+    padding: 1.6rem;
+    border: 1px solid #e1e6ee;
+    border-radius: 0.85rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  }
+
+  .check-number {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.55rem;
+    background: #eef3ff;
+    color: #284ca8;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .check-card h3 {
+    margin: 1.2rem 0 0.5rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.015em;
+  }
+
+  .check-card p {
+    margin: 0;
+    color: #667085;
+    font-size: 0.93rem;
+    line-height: 1.62;
+  }
+
+  .checks-note {
+    margin: 1.5rem 0 0;
+    color: #667085;
+    font-size: 0.9rem;
+  }
+
+  .how-section {
+    padding: 6rem 0;
+    background: #0b1120;
+    color: #fff;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4.5rem;
+    align-items: center;
+  }
+
+  .how-lead {
+    margin: 1.25rem 0 0;
+    color: #9eabc0;
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+
+  .steps-list {
+    display: grid;
+    gap: 0;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #26324a;
+  }
+
+  .steps-list li {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: 1rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid #26324a;
+  }
+
+  .steps-list li > span {
+    padding-top: 0.2rem;
+    color: #80ff75;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .steps-list h3 {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+
+  .steps-list p {
+    margin: 0.4rem 0 0;
+    color: #9eabc0;
+    font-size: 0.93rem;
+    line-height: 1.65;
+  }
+
+  .light-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+    color: #fff;
+    font-weight: 700;
+    text-decoration-color: #40506c;
+    text-underline-offset: 0.3rem;
+  }
+
+  .light-link:hover {
+    color: #80ff75;
+  }
+
+  .report-preview {
+    overflow: hidden;
+    border: 1px solid #26324a;
+    border-radius: 0.9rem;
+    background: #101827;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
+  }
+
+  .report-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #26324a;
+    background: #141e31;
+  }
+
+  .report-bar span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #40506c;
+  }
+
+  .report-bar span:first-child {
+    background: #80ff75;
+  }
+
+  .report-bar p {
+    margin: 0 0 0 0.4rem;
+    color: #8390a5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+  }
+
+  .report-body {
+    padding: 1.25rem;
+  }
+
+  .report-meta {
+    margin: 0 0 1rem;
+    color: #7f8ca2;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .report-body ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .report-body li {
+    display: grid;
+    grid-template-columns: 4.4rem 1fr;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.85rem;
+    border: 1px solid #26324a;
+    border-radius: 0.6rem;
+    background: #0d1525;
+  }
+
+  .report-body li > span {
+    padding: 0.28rem 0.35rem;
+    border-radius: 0.35rem;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .report-body li.high > span {
+    background: rgba(248, 113, 113, 0.14);
+    color: #fca5a5;
+  }
+
+  .report-body li.medium > span {
+    background: rgba(251, 191, 36, 0.12);
+    color: #fcd34d;
+  }
+
+  .report-body li.low > span {
+    background: rgba(96, 165, 250, 0.12);
+    color: #93c5fd;
+  }
+
+  .report-body strong {
+    display: block;
+    color: #edf2f7;
+    font-size: 0.86rem;
+  }
+
+  .report-body small {
+    display: block;
+    margin-top: 0.15rem;
+    color: #7f8ca2;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.66rem;
+  }
+
+  .report-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #26324a;
+    color: #7f8ca2;
+    font-size: 0.66rem;
+  }
+
+  .compare-section {
+    background: #f8fafc;
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .compare-card {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border: 1px solid #dfe3ea;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.045);
+  }
+
+  .compare-card.manual {
+    border: 2px solid #111827;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
+  }
+
+  .compare-card h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+  }
+
+  .compare-card ul {
+    display: grid;
+    gap: 0.8rem;
+    flex: 1;
+    margin: 1.4rem 0 1.75rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid #eceff3;
+    list-style: none;
+  }
+
+  .compare-card li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: #344054;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .compare-card li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #3659b7;
+    font-weight: 900;
+  }
+
+  .compare-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.4rem;
+  }
+
+  .compare-link {
+    color: #111827;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .compare-link:hover {
+    color: #3659b7;
+  }
+
+  .compare-note {
+    max-width: 760px;
+    margin: 1.5rem auto 0;
+    color: #667085;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .faq-section {
+    background: #fff;
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 5rem;
+  }
+
+  .faq-intro {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+
+  .faq-intro > p:last-child {
+    margin: 1rem 0 0;
+    color: #667085;
+    line-height: 1.7;
+  }
+
+  .faq-intro a {
+    color: #111827;
+    font-weight: 700;
+    text-decoration-color: #3659b7;
+    text-underline-offset: 0.2rem;
+  }
+
+  .faq-list {
+    border-top: 1px solid #dfe3ea;
+  }
+
+  details {
+    border-bottom: 1px solid #dfe3ea;
+  }
+
+  summary {
+    position: relative;
+    padding: 1.4rem 2.5rem 1.4rem 0;
+    cursor: pointer;
+    font-size: 1.03rem;
+    font-weight: 750;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0.25rem;
+    color: #3659b7;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details p {
+    margin: -0.35rem 0 1.45rem;
+    padding-right: 2rem;
+    color: #667085;
+    line-height: 1.7;
+  }
+
+  .resources-section {
+    padding: 0 0 1rem;
+    background: #fff;
+  }
+
+  .resources-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .resources-row > p {
+    margin: 0;
+    color: #667085;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+
+  .resource-links a {
+    color: #111827;
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .resource-links a:hover {
+    color: #3659b7;
+  }
+
+  .cta-section {
+    padding: 4rem 0 2rem;
+  }
+
+  .cta-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 3rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #111827, #1b3267);
+    color: #fff;
+  }
+
+  .cta-panel > div {
+    max-width: 700px;
+  }
+
+  .cta-panel p:last-child {
+    margin: 1rem 0 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+
+  .cta-button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 50px;
+    padding: 0.9rem 1.3rem;
+    border-radius: 0.4rem;
+    background: #80ff75;
+    color: #0b1120;
+    font-weight: 800;
+    text-decoration: none;
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    background: #fff;
+  }
+
+  .text-link:focus-visible,
+  .light-link:focus-visible,
+  .compare-link:focus-visible,
+  .faq-intro a:focus-visible,
+  summary:focus-visible,
+  .resource-links a:focus-visible,
+  .cta-button:focus-visible {
+    outline: 3px solid #80ff75;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-section {
+      padding: 4.25rem 0 3.75rem;
+    }
+
+    .hero-grid,
+    .how-grid,
+    .faq-layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .hero-copy {
+      padding-top: 0;
+    }
+
+    .checks-section,
+    .compare-section,
+    .faq-section,
+    .how-section {
+      padding: 4.5rem 0;
+    }
+
+    .checks-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .faq-intro {
+      position: static;
+    }
+
+    .report-preview {
+      max-width: 620px;
+    }
+
+    .cta-panel {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 640px) {
+    h1 {
+      font-size: 3rem;
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+    }
+
+    .scan-card {
+      padding: 1.35rem;
+    }
+
+    .scan-card-head {
+      flex-direction: column;
+    }
+
+    .checks-grid,
+    .compare-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .compare-card {
+      padding: 1.5rem;
+    }
+
+    .cta-section {
+      padding-top: 2.5rem;
+    }
+
+    .cta-panel {
+      padding: 2rem 1.5rem;
+    }
+
+    .cta-button {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-button {
+      transition: none;
+    }
+  }
+</style>

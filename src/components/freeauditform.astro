@@ -1,0 +1,355 @@
+---
+// Free smart contract scan request form.
+// Uses the same Web3Forms endpoint, access key, hidden fields, and submission
+// handling as contactform.astro. The visible third field is a GitHub URL field,
+// while the submitted field name stays "message" so existing handling is unchanged.
+---
+
+<form
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  id="free-audit-form"
+  class="scan-form"
+  novalidate>
+  <input type="hidden" name="access_key" value="4b0c96e8-c71d-4ceb-b62c-3e0dd9bfce95" />
+  <input type="hidden" name="subject" value="New PandaSecurity project inquiry" />
+  <input type="hidden" name="from_name" value="PandaSecurity Website" />
+  <input type="checkbox" class="hidden" style="display:none" name="botcheck" />
+
+  <div class="field">
+    <label for="scan-name">Full Name</label>
+    <input
+      id="scan-name"
+      type="text"
+      name="name"
+      placeholder="Satoshi Nakamoto"
+      autocomplete="name"
+      required
+    />
+    <p class="field-error" id="scan-name-error">Please provide your full name.</p>
+  </div>
+
+  <div class="field">
+    <label for="scan-email">Email Address</label>
+    <input
+      id="scan-email"
+      type="email"
+      name="email"
+      placeholder="you@protocol.xyz"
+      autocomplete="email"
+      inputmode="email"
+      required
+    />
+    <p class="field-error" id="scan-email-error">
+      Please provide a valid email address.
+    </p>
+  </div>
+
+  <div class="field">
+    <label for="scan-github-url">GitHub Repository URL</label>
+    <input
+      id="scan-github-url"
+      type="url"
+      name="message"
+      placeholder="https://github.com/org/repo"
+      autocomplete="url"
+      inputmode="url"
+      spellcheck="false"
+      aria-describedby="scan-github-url-error scan-github-hint"
+      required
+    />
+    <p class="field-error" id="scan-github-url-error">
+      Please enter a GitHub repository URL, for example
+      https://github.com/org/repo.
+    </p>
+    <p class="field-hint" id="scan-github-hint">
+      Public repo link. For a private repository, contract address review, or
+      full manual audit, <a href="/contact/">contact us</a>.
+    </p>
+  </div>
+
+  <button id="free-audit-submit" type="submit" class="scan-submit">
+    <span class="button-label">Start Free Audit Scan</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M4 10h11M11 6l4 4-4 4"></path>
+    </svg>
+  </button>
+
+  <div
+    id="free-audit-result"
+    class="form-result"
+    role="status"
+    aria-live="polite"
+  ></div>
+  <p id="free-audit-fallback" class="scan-fallback" hidden>
+    You can also email your repository link directly to
+    <a href="mailto:coiiasd88@gmail.com">coiiasd88@gmail.com</a>.
+  </p>
+  <p class="scan-note">
+    Free smart contract scan, no signup required. We never ask for private keys
+    or seed phrases.
+  </p>
+</form>
+
+<style>
+  .scan-form {
+    display: block;
+  }
+
+  .field {
+    margin-bottom: 1rem;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.42rem;
+    color: #344054;
+    font-size: 0.82rem;
+    font-weight: 750;
+  }
+
+  .field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid #cfd6e1;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #101828;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    outline: none;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .field input::placeholder {
+    color: #98a2b3;
+  }
+
+  .field input:hover {
+    border-color: #aab4c4;
+  }
+
+  .field input:focus {
+    border-color: #3659b7;
+    box-shadow: 0 0 0 4px rgba(54, 89, 183, 0.13);
+  }
+
+  .scan-form.was-validated input:invalid {
+    border-color: #dc2626;
+  }
+
+  .field-error {
+    display: none;
+    margin: 0.4rem 0 0;
+    color: #dc2626;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .scan-form.was-validated input:invalid ~ .field-error {
+    display: block;
+  }
+
+  .field-hint {
+    margin: 0.45rem 0 0;
+    color: #667085;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .field-hint a {
+    color: #3659b7;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .scan-submit {
+    width: 100%;
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid #0b1220;
+    border-radius: 0.5rem;
+    background: #0b1220;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .scan-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #18243a;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+  }
+
+  .scan-submit:focus-visible {
+    outline: 3px solid #80ff75;
+    outline-offset: 3px;
+  }
+
+  .scan-submit:disabled {
+    opacity: 0.68;
+    cursor: wait;
+    transform: none;
+  }
+
+  .scan-submit svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .form-result {
+    min-height: 1.35rem;
+    margin-top: 0.75rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .form-result.is-sending {
+    color: #64748b;
+  }
+
+  .form-result.is-success {
+    color: #15803d;
+  }
+
+  .form-result.is-error {
+    color: #dc2626;
+  }
+
+  .scan-fallback {
+    margin: 0.4rem 0 0;
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .scan-fallback a {
+    color: #0f172a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .scan-note {
+    margin: 0.85rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid #eef1f5;
+    color: #667085;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .field input,
+    .scan-submit {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById("free-audit-form");
+    const result = document.getElementById("free-audit-result");
+    const fallback = document.getElementById("free-audit-fallback");
+    const submitButton = document.getElementById("free-audit-submit");
+    const buttonLabel = submitButton?.querySelector(".button-label");
+    const githubInput = document.getElementById("scan-github-url");
+    const defaultButtonLabel = "Start Free Audit Scan";
+    const githubPattern = /^https?:\/\/([a-z0-9-]+\.)?github\.com\/.+/i;
+
+    function setStatus(type, message) {
+      result.className = `form-result ${type ? `is-${type}` : ""}`;
+      result.textContent = message;
+    }
+
+    function validateGithubUrl() {
+      if (!githubInput) return;
+      const value = githubInput.value.trim();
+      githubInput.setCustomValidity(
+        value && !githubPattern.test(value) ? "invalid" : ""
+      );
+    }
+
+    githubInput?.addEventListener("input", validateGithubUrl);
+    githubInput?.addEventListener("blur", validateGithubUrl);
+
+    form?.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      fallback.hidden = true;
+      validateGithubUrl();
+      form.classList.add("was-validated");
+
+      if (!form.checkValidity()) {
+        form.querySelectorAll(":invalid")[0]?.focus();
+        return;
+      }
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
+      if (buttonLabel) buttonLabel.textContent = "Sending…";
+      setStatus("sending", "Submitting your GitHub repository for a free scan…");
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        });
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok || payload.success === false) {
+          throw new Error(payload.message || `Request failed (${response.status})`);
+        }
+
+        form.reset();
+        form.classList.remove("was-validated");
+        if (githubInput) githubInput.setCustomValidity("");
+        setStatus(
+          "success",
+          "Request received. We’ll email your free scan report as soon as possible."
+        );
+      } catch (error) {
+        const timedOut =
+          error instanceof DOMException && error.name === "AbortError";
+        setStatus(
+          "error",
+          timedOut
+            ? "The request timed out. Your details were not cleared—please try again."
+            : "We couldn’t submit your scan request. Your details are still here—please try again."
+        );
+        fallback.hidden = false;
+        console.error("Free audit form submission failed", error);
+      } finally {
+        window.clearTimeout(timeout);
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        if (buttonLabel) buttonLabel.textContent = defaultButtonLabel;
+      }
+    });
+  })();
+</script>
