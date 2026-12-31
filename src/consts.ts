@@ -16,13 +16,13 @@ export const SITE = {
   email: "coiiasd88@gmail.com",
 
   // Twitter/X handle for the twitter:site / twitter:creator meta tags.
-  twitterHandle: "@pandaSecurity",
+  twitterHandle: "@0xPandaSecurity",
 };
 
 // Social links shown in the footer and used for SEO (schema.org sameAs).
 // TODO: replace the "#" placeholders with your real URLs.
 export const SOCIALS = {
-  twitter: "https://x.com/coffiasse", // e.g. https://twitter.com/PandaSecurity  (or https://x.com/PandaSecurity)
+  twitter: "https://x.com/0xPandaSecurity", // e.g. https://twitter.com/PandaSecurity  (or https://x.com/PandaSecurity)
   telegram: "https://t.me/coffiasd", // e.g. https://t.me/PandaSecurity
   github: "https://github.com/coffiasd",
 };
